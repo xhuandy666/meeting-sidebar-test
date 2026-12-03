@@ -89,6 +89,36 @@ html,body{background:#faf9f5!important;margin:0!important;padding:0!important}
 @media(max-height:540px){.agent-head{padding-top:7px;padding-bottom:7px}.playback{margin-top:5px}.prompts{display:none}.compose{padding-top:5px;padding-bottom:5px}}
 
 #live-line{margin:0 10px 7px;color:#476558;font-size:11px;line-height:1.5}@media(min-width:840px){#live-line{display:none}}
+.agent-tools {display:flex;align-items:center;gap:10px;margin-left:auto;white-space:nowrap}
+.agent-tools .text-button {padding:7px 0}
+.qa-shortcut,.qa-switch,.resolve,.qa-link {font:600 13px/1.45 var(--sans);cursor:pointer}
+.qa-shortcut {display:inline-flex;align-items:center;gap:5px;padding:6px 8px;color:var(--green);background:#f0f6ef;border:1px solid #cadbcf;border-radius:8px}
+#qa-count {font-variant-numeric:tabular-nums}
+#ask-treatment {color:#174e41;border-color:#b9d0c2;background:#eff7f0}
+#ask-note {margin:5px 2px 0;font-size:11px;line-height:1.5;color:var(--muted)}
+.answer-context {margin:2px 0 5px;color:#587468;font-size:12px}
+.answer-refs {display:flex;align-items:flex-start;flex-direction:column;gap:3px;margin:8px 0}
+.answer-refs a {color:#27644e;font-size:12px;line-height:1.6;text-underline-offset:3px}
+.qa-receipt {border-left:3px solid #7fa58b;background:#f0f5ed;border-radius:0 8px 8px 0;margin:10px 0 0;padding:9px 12px;color:#365747;display:grid;gap:3px}
+.qa-receipt strong {font-size:13px}.qa-receipt span {font-size:12px}
+.qa-link {justify-self:start;background:transparent;border:0;color:var(--green);padding:4px 0 0;text-decoration:underline;text-underline-offset:3px}
+#qa-board {padding:17px 15px 24px}.qa-heading {padding:16px;background:#edf4ee;border:1px solid #d3e1d6;border-radius:12px}
+.qa-heading h2 {font:600 24px/1.35 var(--serif);color:var(--ink);margin:4px 0}
+.qa-heading p,.qa-foot,.qa-stats {font-size:13px;line-height:1.6;color:var(--muted)}
+.qa-heading p {margin:5px 0 12px}.qa-stats {margin:15px 0 8px;font-variant-numeric:tabular-nums}
+.qa-switch {background:#245b4c;color:white;border:0;padding:7px 12px;border-radius:7px}
+.qa-list {display:grid;gap:8px;margin:0;padding:0;list-style:none}.qa-item {padding:12px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.qa-meta {display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:var(--muted)}
+.qa-status {color:#775d20;background:#f8f0da;padding:2px 7px;border-radius:5px}.qa-status.resolved {background:#e2f0e5;color:#2b6244}
+.qa-question {margin:7px 0;color:var(--ink);font-size:16px;line-height:1.55;overflow-wrap:anywhere}
+.qa-context {font-size:12px;color:var(--muted)}.qa-context summary {cursor:pointer;line-height:1.6}
+.qa-context blockquote {margin:7px 0 0;padding:3px 9px;border-left:2px solid #acbeb1;line-height:1.6}
+.qa-group {margin:16px 0 7px;font-size:15px;color:var(--ink)}
+.resolve {margin-top:10px;padding:5px 10px;border:1px solid #c5d5c8;color:var(--green);background:#f8fbf7;border-radius:6px}
+.qa-foot {margin-top:16px}.prompts {column-gap:4px}.prompts button {padding-inline:7px}
+#latest {bottom:116px}
+@media(max-width:355px){.agent-head{padding-inline:11px;gap:7px}.agent-tools{gap:7px}.compose{padding-inline:9px}.prompts button{padding-inline:5px}}
+@media(max-height:540px){#latest{bottom:66px}}
 </style></head><body>
 <div class="meeting-app">
   <section class="talk-preview" aria-label="模拟主讲幻灯片">
@@ -97,7 +127,7 @@ html,body{background:#faf9f5!important;margin:0!important;padding:0!important}
     <div class="slide-bottom"><span>模拟主讲</span><p id="slide-line"></p></div>
   </section>
   <main class="assistant-panel" aria-label="乳腺癌会议助手">
-    <header class="agent-head"><div class="agent-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><h1>会议助手</h1><p>乳腺癌专题 · 本地知识库演示</p></div><button id="library-open" type="button" class="text-button">资料库</button></header>
+    <header class="agent-head"><div class="agent-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><h1>会议助手</h1><p>乳腺癌专题 · 本地演示</p></div><nav class="agent-tools" aria-label="会议工具"><button id="library-open" type="button" class="text-button">资料库</button><button id="qa-open" type="button" class="qa-shortcut" data-open="qa">Q&amp;A <span id="qa-count">0</span></button></nav></header>
     <div id="chat-view">
       <section class="playback" aria-label="模拟讲稿控制">
         <div class="playback-top"><div><span class="dot"></span>模拟发言</div><span id="timecode"></span></div>
@@ -106,11 +136,11 @@ html,body{background:#faf9f5!important;margin:0!important;padding:0!important}
       </section>
       <section id="thread" role="log" aria-label="助手对话" aria-live="polite" aria-relevant="additions"></section>
       <button id="latest" type="button" hidden>查看新消息 ↓</button>
-      <div class="compose"><div class="prompts"><button type="button" id="ask-source">看相关文献</button><button type="button" id="ask-model">模型怎么看？</button></div>
-        <form id="ask"><input id="question" aria-label="向会议助手提问" placeholder="问刚才的发言、文献或模型…" maxlength="240" autocomplete="off"><button type="submit" aria-label="发送问题" disabled>↑</button></form></div>
+      <div class="compose"><div class="prompts"><button type="button" id="ask-treatment">这类患者能用药么？</button><button type="button" id="ask-source">看相关文献</button><button type="button" id="ask-model">模型怎么看？</button></div>
+        <form id="ask"><input id="question" aria-label="向会议助手提问" aria-describedby="ask-note" placeholder="私下问助手…" maxlength="240" autocomplete="off"><button type="submit" aria-label="发送问题" disabled>↑</button></form><p id="ask-note">回复仅自己可见，问题匿名列入会末 Q&amp;A。</p></div>
     </div>
     <section id="reader" hidden aria-label="资料阅读器"><div class="reader-nav"><button type="button" id="go-back">‹ 返回对话</button><span id="reader-label"></span><span id="unread" hidden></span></div>
-      <div id="reader-scroll"><article id="doc" hidden></article><section id="library" hidden></section><div id="atlas-wrap" hidden><section id="breast-conference-atlas" lang="zh-CN" aria-label="乳腺癌会议三维图谱">
+      <div id="reader-scroll"><section id="qa-board" hidden aria-label="匿名提问与会末汇总"></section><article id="doc" hidden></article><section id="library" hidden></section><div id="atlas-wrap" hidden><section id="breast-conference-atlas" lang="zh-CN" aria-label="乳腺癌会议三维图谱">
 <nav class="plates" aria-label="选择三维模型"></nav>
 <div class="workspace">
   <div class="model-column">
@@ -947,6 +977,94 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
   const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
   const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
   const now=()=>Math.min(total,elapsed+(playing?(performance.now()-started)/1000:0));
+  const queueKey='breast-conference.qa.v1';
+  const board=$('qa-board');
+  const seeds=[
+    {id:1, topic:'breast', scene:'breast', time:8, text:'小叶和导管在剖面上怎么区分？', example:true, answered:false},
+    {id:2, topic:'duct', scene:'duct', time:26, text:'病理切片上看到什么，才支持细胞已经浸润？', example:true, answered:false}
+  ];
+  function readQuestions(){
+    try{
+      const saved=JSON.parse(sessionStorage.getItem(queueKey));
+      if(Array.isArray(saved)&&saved.length&&saved.every(q=>q&&Number.isSafeInteger(q.id)&&ids.includes(q.topic)&&ids.includes(q.scene)&&Number.isFinite(q.time)&&typeof q.text==='string'))return saved;
+    }catch{}
+    return seeds.map(q=>({...q}));
+  }
+  const questions=readQuestions();
+  function updateQuestions(){
+    $('qa-count').textContent=questions.length;
+    $('qa-open').setAttribute('aria-label','匿名 Q&A，共 '+questions.length+' 个问题');
+    try{sessionStorage.setItem(queueKey,JSON.stringify(questions));}catch{}
+  }
+  function lineAt(scene,time){
+    let index=0;
+    while(index+1<scene.times.length&&scene.times[index+1]<=time)index++;
+    return index;
+  }
+  function lineFor(question){
+    const scene=lecture.find(s=>s.id===question.scene);
+    return scene.lines[lineAt(scene,question.time)];
+  }
+  const clinicalSources={
+    stage:['NCI · 分期与治疗选择','https://www.cancer.gov/types/breast/treatment/by-stage'],
+    markers:['NCI · 乳腺癌生物标志物检测','https://www.cancer.gov/types/breast/diagnosis/breast-cancer-biomarker-tests'],
+    dcis:['NCI · 导管原位癌的治疗','https://www.cancer.gov/types/breast/breast-cancer-types/dcis'],
+    targeted:['NCI · 乳腺癌靶向治疗','https://www.cancer.gov/types/breast/treatment/targeted-therapy']
+  };
+  const treatmentAnswers={
+    breast:{text:'这一页讲的是正常乳腺的小叶和导管。仅凭解剖位置还无法确定患者有哪种病变。要讨论是否用药，先要明确病理诊断；若为浸润性乳腺癌，还要结合分期和受体检测结果。',refs:['markers','stage']},
+    duct:{text:'这个问题要先分清原位和浸润两组。若病理确认为导管原位癌且激素受体阳性，可以讨论内分泌治疗。若已浸润，则要按浸润性乳腺癌的分期和受体结果另行评估。可以请主讲人先明确这里指的是哪一组。',refs:['dcis','stage']},
+    lymph:{text:'如果你指的是正在评估前哨淋巴结的患者，有些人会接受药物治疗。引流路径能帮助定位取样，是否有转移要看病理；讨论术后用药，还要结合肿瘤分期、激素受体和 HER2 结果。刚才的模型只给出了引流路径。',refs:['stage','markers']},
+    her2:{text:'如果你指的是抗体结合模型对应的患者，病理检测为 HER2 阳性的乳腺癌可以讨论抗 HER2 治疗。模型解释了抗体如何结合受体；某位患者是否适合某一种药，还取决于检测结果、分期和既往治疗。',refs:['targeted','stage']}
+  };
+  function qaButton(text,target,cls='qa-link'){
+    const button=el('button',cls,text);
+    button.type='button';button.dataset.open=target;
+    return button;
+  }
+  function questionItem(q,host){
+    const item=el('li','qa-item');
+    const meta=el('div','qa-meta');
+    meta.append(el('span','',q.example?'匿名提问 · 示例':'匿名提问'),el('span',q.answered?'qa-status resolved':'qa-status',q.answered?'已口头解答':'待主讲解答'));
+    item.append(meta,el('p','qa-question',q.text));
+    const contextLine=el('details','qa-context');
+    contextLine.append(el('summary','','发言回顾 · '+clock(q.time)+' · '+topics[q.scene].label),el('blockquote','',lineFor(q)));
+    if(q.scene!==q.topic)contextLine.append(el('small','','问题讨论的是「'+topics[q.topic].label+'」。'));
+    item.append(contextLine);
+    if(host){
+      const button=el('button','resolve',q.answered?'撤回标记':'标为已口头解答');
+      button.type='button';button.dataset.resolve=q.id;item.append(button);
+    }
+    return item;
+  }
+  function renderBoard(host){
+    const pending=questions.filter(q=>!q.answered).length;
+    const heading=el('div','qa-heading');
+    heading.append(el('div','kicker',host?'主讲视图 · 演示':'参会视图 · 演示'),el('h2','',host?'会末问题汇总':'匿名 Q&A'),
+      el('p','',host?'按议题逐组讨论，口头答复后可标记进度。':'汇集本场匿名问题，供主讲人在会末统一解答。'),
+      qaButton(host?'返回匿名列表':'预览主讲汇总',host?'qa':'qa-summary','qa-switch'));
+    board.replaceChildren(heading,el('p','qa-stats','共 '+questions.length+' 个问题　·　'+pending+' 个待答　·　'+(questions.length-pending)+' 个已答'));
+    const ordered=questions.slice().reverse();
+    if(host){
+      for(const topic of ids){
+        const group=ordered.filter(q=>q.topic===topic);
+        if(!group.length)continue;
+        board.append(el('h3','qa-group',topics[topic].label+' · '+group.length));
+        const list=el('ol','qa-list');list.append(...group.map(q=>questionItem(q,true)));board.append(list);
+      }
+    }else{
+      const list=el('ol','qa-list');list.append(...ordered.map(q=>questionItem(q,false)));board.append(list);
+    }
+    board.append(el('p','qa-foot','本页模拟同场讨论。新问题和答复进度仅保存在当前标签页会话中。'));
+  }
+  board.addEventListener('click',event=>{
+    const button=event.target.closest('[data-resolve]');
+    if(!button||route!=='qa-summary')return;
+    const q=questions.find(q=>q.id===Number(button.dataset.resolve));
+    if(!q)return;
+    q.answered=!q.answered;updateQuestions();renderBoard(true);
+    board.querySelector('[data-resolve="'+q.id+'"]').focus({preventScroll:true});
+  });
   function identify(str){
     const lower=str.toLowerCase();
     const ranked=ids.map(id=>[id,topics[id].words.reduce((score,w)=>score+(lower.includes(w)?w.length:0),0)]).sort((a,b)=>b[1]-a[1]);
@@ -973,12 +1091,33 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
     else if(!node.classList.contains('speaker-turn'))notify();
   }
   function role(){const r=el('div','role-name');r.append(el('span','mini-mark','∿'),el('span','','会议助手'));return r;}
-  function agentReply(text,cards=[],force=false){
+  function replyNode(text,cards=[],q=null,refs=[]){
     const box=el('article','turn agent-turn');
-    box.append(role(),el('p','answer',text));
+    box.append(role());
+    if(q)box.append(el('div','answer-context','私聊 · 助手初步回应　|　'+topics[q.topic].label));
+    box.append(el('p','answer',text));
+    if(q&&refs.length){
+      const excerpt=el('details','qa-context');
+      excerpt.append(el('summary','','提问时的发言 · '+clock(q.time)),el('blockquote','',lineFor(q)));
+      box.append(excerpt);
+    }
     for(const [kind,key] of cards)box.append(actionCard(kind,key));
-    addTurn(box,force);
+    if(refs.length){
+      const sources=el('div','answer-refs');
+      for(const ref of refs){
+        const [title,url]=clinicalSources[ref],link=el('a','',title);
+        link.href=url;link.target='_blank';link.rel='noopener noreferrer';sources.append(link);
+      }
+      box.append(sources);
+    }
+    if(q){
+      const receipt=el('div','qa-receipt');
+      receipt.append(el('strong','','已匿名列入会末 Q&A'),el('span','','主讲人将在会末集中解答。'),qaButton('查看问题列表','qa'));
+      box.append(receipt);
+    }
+    return box;
   }
+  function agentReply(text){addTurn(replyNode(text));}
   function saySpeaker(text,time){
     const box=el('div','turn speaker-turn'),quote=el('p','utterance');quote.append(el('b','','模拟主讲 · '+clock(time)),document.createTextNode(text));
     box.append(quote);addTurn(box);
@@ -987,7 +1126,17 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
     const item=topics[topic],match=identify(request);
     const normal=request.replace(/[\s，。？！、,.?!]/g,'');
     const followUp=normal.length>0&&normal.replace(/为什么|找一下|有没有|查一下|知识库|知识点|能不能|这方面|一下|主题|了解|什么|介绍|依据|关于|出处|刚才|参考|可以|哪些|多少|如何|对应|帮我|引文|当前|怎么|我想|打开|支持|文献|来源|查看|模型|演示|相关|看看|研究|结构|给我|解释|讲解|论文|资料|这个|这段|这项|再|几|吗|呢|它|想|找|是|有|条|枚|查|用|的|看|篇|能|讲|该|请|读|还|都/g,'')==='';
-    if(hint==='question'&&/用药|处方|剂量|我该|该不该|我的病|治疗方案/.test(request))return {text:'这份演示知识库用于会议教学，只展示结构和资料来源。可查看与当前主题相关的资料。',cards:item.docs.map(key=>['source',key])};
+    if(hint==='question'&&/剂量|毫克|几片|多少片|加量|减量|停药|处方|禁忌|副作用|不良反应|相互作用/.test(request)){
+      return {text:'要讨论这个具体用药问题，先要知道药物名称、适应证和患者情况。「'+item.label+'」这一段没有给出完整病例或用药记录。可以请主讲人说明本例的评估依据。',cards:[],refs:['stage']};
+    }
+    const asksAboutDrug=/用.{0,3}药|服药|吃药|给药|药物|哪种药|什么药|化疗|内分泌|靶向|免疫治疗|治疗方案|怎么治|如何治|能.{0,3}治|适应[证症]|哪些检查|补.{0,4}检查|还需.{0,4}结果/.test(request)
+      || /曲妥珠|赫赛汀|患者|病人/.test(request)&&/能用|可以用|适合用|适用|该用/.test(request);
+    if(hint==='question'&&asksAboutDrug){
+      return {...treatmentAnswers[topic],cards:[]};
+    }
+    if(hint==='question'&&topic==='lymph'&&/转移|阳性|阴性|病理/.test(request)){
+      return {text:'前哨结是淋巴引流先到达的位置。判断它有没有转移，要看取样后的病理结果；示踪亮点抵达一枚淋巴结只说明引流到了这里。',cards:[['source','sentinel']]};
+    }
     if(hint==='question'&&!match&&!followUp)return {text:'示例知识库涵盖乳腺解剖、导管病变、前哨淋巴结和 HER2。你可以问「前哨结有几枚？」或「HER2 有哪些文献？」。',cards:[]};
     if(hint==='question'&&/文献|研究|依据|来源|资料|论文|出处|指南|条目/.test(request)){
       const first=docs[item.docs[0]];
@@ -996,17 +1145,20 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
     if(hint==='question'&&/模型|观察|怎么转|演示/.test(request))return {text:item.observe,cards:[['model',topic]]};
     return {text:item.info,cards:[['source',hint==='question'&&topic==='lymph'?'sentinel':item.docs[0]],['model',topic]]};
   }
-  function searchAndReply(request,hint,defaultTopic){
-    const topic=identify(request)||defaultTopic;context=topic;
+  function searchAndReply(request,hint,topic,q=null){
     const reply=retrieve(request,topic,hint);
     const pending=el('div','searching','正在检索示例知识库…');
     const follow=!route&&nearEnd();thread.append(pending);if(follow)thread.scrollTop=thread.scrollHeight;
-    window.setTimeout(()=>{const follow=!route&&nearEnd();pending.remove();agentReply(reply.text,reply.cards,follow);},360);
+    window.setTimeout(()=>{
+      const follow=!route&&nearEnd();
+      pending.replaceWith(replyNode(reply.text,reply.cards,q,reply.refs));
+      if(follow)thread.scrollTop=thread.scrollHeight;else notify();
+    },360);
   }
   function sceneAt(t){let idx=0;while(idx+1<lecture.length&&lecture[idx+1].start<=t)idx++;return lecture[idx];}
   function draw(force=false){
-    const t=now(),scene=sceneAt(t),data=topics[scene.id];let li=0;
-    while(li+1<scene.times.length&&scene.times[li+1]<=t)li++;
+    const t=now(),scene=sceneAt(t),data=topics[scene.id],li=lineAt(scene,t);
+    if(scene.id!==lastScene){context=scene.id;lastScene=scene.id;}
     $('timecode').textContent=clock(t)+' / '+clock(total);$('play-progress').style.width=(100*t/total)+'%';
     if(lastLine!==scene.id+li||force){
       lastLine=scene.id+li;$('segment').value=scene.id;
@@ -1018,7 +1170,11 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
       lastCue=scene.id;const quote=scene.lines[scene.trigger];
       saySpeaker(quote,scene.push);searchAndReply(quote,'lecture',scene.id);
     }
-    if(playing&&t>=total)stop();
+    if(playing&&t>=total){
+      stop();
+      const box=replyNode('本段讲授已结束。匿名问题已按议题汇总，主讲人现在可以逐项解答。');
+      box.append(qaButton('打开会末问题汇总','qa-summary','qa-switch'));addTurn(box);
+    }
   }
   let clipPromise=null;
   function loadSeekableClip(){
@@ -1051,7 +1207,7 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
     if(elapsed>=total){elapsed=0;lastCue='';}
     started=performance.now();playing=true;$('live-line').hidden=false;$('transport').textContent='Ⅱ 暂停';audioSync();draw(true);timer=setInterval(draw,180);
   }
-  function pickTopic(id){const s=lecture.find(l=>l.id===id);if(!s)return;lastCue='';elapsed=s.push+.02;started=performance.now();audioSync();draw(true);}
+  function pickTopic(id){const s=lecture.find(l=>l.id===id);if(!s)return;lastCue='';context=id;elapsed=s.push+.02;started=performance.now();audioSync();draw(true);}
   function renderDoc(id){
     const d=docs[id];detail.replaceChildren();
     detail.append(el('div','kicker',d.kind+' · '+topics[d.topic].label),el('h2','',d.short),el('p','citation',d.citation),el('h3','','资料摘要'),el('p','',d.note),el('h3','','对照模型阅读'),el('p','',d.look),el('h3','','原始来源'),el('p','citation',d.title));
@@ -1063,12 +1219,14 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
   }
   function show(next){
     const [type,key]=next.split('/');
-    if(next&&!(type==='model'&&ids.includes(key))&&!(type==='source'&&Object.prototype.hasOwnProperty.call(docs,key))&&next!=='library')next='';
+    const qaView=next==='qa'||next==='qa-summary';
+    if(next&&!(type==='model'&&ids.includes(key))&&!(type==='source'&&Object.prototype.hasOwnProperty.call(docs,key))&&next!=='library'&&!qaView)next='';
     if(!route&&next){chatScroll=thread.scrollTop;resumeFocus=document.activeElement;}
     route=next;const active=Boolean(next);$('chat-view').hidden=active;$('reader').hidden=!active;
-    $('atlas-wrap').hidden=!active||type!=='model';detail.hidden=!active||type!=='source';book.hidden=next!=='library';
+    $('atlas-wrap').hidden=!active||type!=='model';detail.hidden=!active||type!=='source';book.hidden=next!=='library';board.hidden=!qaView;
     if(active){
-      $('reader-label').textContent=type==='model'?'三维模型':type==='source'?'知识库资料':'全部资料';
+      $('reader-label').textContent=qaView?'会末 Q&A':type==='model'?'三维模型':type==='source'?'知识库资料':'全部资料';
+      if(qaView)renderBoard(next==='qa-summary');
       if(type==='model')root.dispatchEvent(new CustomEvent('meeting:select-model',{detail:{id:key,mode:topics[key].mode}}));
       if(type==='source')renderDoc(key);if(type==='library')renderLibrary();
       scroller.scrollTop=0;$('go-back').focus({preventScroll:true});
@@ -1079,10 +1237,16 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
   }
   function markRead(){unread=0;$('unread').hidden=true;$('latest').hidden=true;}
   function navigate(next){if(next===route)return;history.pushState(null,'','#'+next);show(next);}
-  function ask(text){
+  function ask(text,followLecture=false){
     const cleaned=text.trim().slice(0,240);if(!cleaned)return;
+    const time=now(),scene=sceneAt(time);
+    const refersToLecture=followLecture||/主讲|这页|这段发言|刚才的发言/.test(cleaned);
+    const topic=identify(cleaned)||(refersToLecture||scene.id!==lastScene?scene.id:context);
+    context=topic;
+    const q={id:questions[questions.length-1].id+1,scene:scene.id,topic,time,text:cleaned,answered:false};
+    questions.push(q);updateQuestions();
     const box=el('div','turn doctor');box.append(el('p','',cleaned));addTurn(box,true);
-    input.value='';$('ask').querySelector('button').disabled=true;markRead();searchAndReply(cleaned,'question',context);
+    input.value='';$('ask').querySelector('button').disabled=true;markRead();searchAndReply(cleaned,'question',topic,q);
   }
   for(const id of ids){const opt=el('option','',topics[id].label);opt.value=id;$('segment').append(opt);}
   $('segment').onchange=e=>pickTopic(e.target.value);$('transport').onclick=play;
@@ -1094,10 +1258,12 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
   document.querySelector('.assistant-panel').addEventListener('click',e=>{const card=e.target.closest('[data-open]');if(card)navigate(card.dataset.open);});
   input.oninput=()=>{$('ask').querySelector('button').disabled=!input.value.trim();};
   $('ask').onsubmit=e=>{e.preventDefault();ask(input.value);};
+  $('ask-treatment').onclick=()=>ask('这类患者能用药么？',true);
   $('ask-source').onclick=()=>ask('刚才这个主题有哪些资料来源？');$('ask-model').onclick=()=>ask('这个模型怎么看？');
   window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
   window.addEventListener('pagehide',()=>{if(playing)stop();});
-  updateSound();draw(true);if(location.hash.length>1)show(location.hash.slice(1));
+  let lastScene='';
+  updateQuestions();updateSound();draw(true);if(location.hash.length>1)show(location.hash.slice(1));
 })();
 </script>
 </body></html>
