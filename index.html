@@ -119,6 +119,30 @@ html,body{background:#faf9f5!important;margin:0!important;padding:0!important}
 #latest {bottom:116px}
 @media(max-width:355px){.agent-head{padding-inline:11px;gap:7px}.agent-tools{gap:7px}.compose{padding-inline:9px}.prompts button{padding-inline:5px}}
 @media(max-height:540px){#latest{bottom:66px}}
+.journey{display:flex;align-items:center;flex:none;list-style:none;margin:0;padding:0 15px;background:#f1f5ef;border-bottom:1px solid var(--line)}
+.journey li{flex:1;text-align:center;font-size:12px;line-height:1.5;color:#63766b;padding:8px 0;border-bottom:2px solid transparent}
+.journey li[aria-current]{border-color:#3a785e;color:var(--ink);font-weight:700}
+#learning{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 15px 24px;color:var(--ink)}
+.learning-title{margin-bottom:14px}.learning-title h2{font:600 25px/1.3 var(--serif);margin:4px 0 8px}
+.learning-title p,.fineprint,.empty-note{color:var(--muted);font-size:13px;line-height:1.65;margin:5px 0 11px}
+.survey .test-card,.pack-card{min-width:0;border:1px solid #cfdbd0;background:#fff;border-radius:10px;padding:12px;margin:0 0 12px}
+.test-card legend,.pack-card .kicker{font-size:12px;color:#426c57;font-weight:650}
+.test-question,.pack-card h4{font-weight:650;font-size:15px;line-height:1.55;margin:0 0 8px}
+.option-row{display:flex;align-items:flex-start;gap:7px;cursor:pointer;border-radius:6px;padding:6px 5px;font-size:14px;line-height:1.45}
+.option-row input{accent-color:var(--green);flex:none;margin:4px 0 0}.option-row:has(:checked){background:#e5f0e6}
+.survey>.qa-switch,.learning-title>.qa-switch{padding:9px 13px}.subtle-action,.bookmark{border:0;background:transparent;color:var(--green);font-size:12px;font-weight:650;padding:7px 5px;cursor:pointer}
+.subtle-action{margin-left:4px}.bookmark{display:block;text-decoration:underline;text-underline-offset:3px}
+.bookmark[aria-pressed=true]{color:#497049}.review-pack h3{font:600 18px/1.4 var(--serif);margin:22px 0 9px}
+.pack-card h4{margin:5px 0}.pack-card p,.evidence-tools p{line-height:1.65;font-size:14px;overflow-wrap:anywhere;margin:6px 0}
+.pack-card summary,.note-editor summary{cursor:pointer;color:var(--green);font-weight:650;overflow-wrap:anywhere}
+.pack-card .personal-note{padding:7px 10px;border-left:2px solid #84aa91;background:#f0f5ef;white-space:pre-wrap}
+.pack-card .source-url{display:block;font-size:13px;color:var(--green);margin:5px 0}
+.private-record[open]>summary{margin-bottom:10px}.qa-receipt .resolve{justify-self:start;margin:0}
+.evidence-tools{margin:12px 0;padding:10px 12px;background:#f0f5ef;border-radius:9px}.evidence-tools small{color:var(--muted);font-size:12px}
+.note-editor{border-top:1px solid var(--line);margin-top:4px;padding-top:7px;font-size:13px}
+.note-editor label{display:block;margin:7px 0;color:var(--muted)}.note-editor textarea{display:block;width:100%;resize:vertical;border:1px solid #b8ccbf;border-radius:5px;font:14px/1.5 var(--sans);padding:7px;color:var(--ink)}
+.playback-top #timecode{margin-left:auto}#end-demo{background:transparent;color:var(--green);padding:2px 0 2px 7px;border-left:1px solid #bccdc1;border-radius:0}
+@media(min-width:840px){#learning{padding:22px 18px}.learning-title h2{font-size:28px}}
 </style></head><body>
 <div class="meeting-app">
   <section class="talk-preview" aria-label="模拟主讲幻灯片">
@@ -128,16 +152,18 @@ html,body{background:#faf9f5!important;margin:0!important;padding:0!important}
   </section>
   <main class="assistant-panel" aria-label="乳腺癌会议助手">
     <header class="agent-head"><div class="agent-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><h1>会议助手</h1><p>乳腺癌专题 · 本地演示</p></div><nav class="agent-tools" aria-label="会议工具"><button id="library-open" type="button" class="text-button">资料库</button><button id="qa-open" type="button" class="qa-shortcut" data-open="qa">Q&amp;A <span id="qa-count">0</span></button></nav></header>
-    <div id="chat-view">
+    <ol class="journey" aria-label="个人学习进度"><li>会前自测</li><li>会中研讨</li><li>会后复习</li></ol>
+    <section id="learning" hidden aria-label="我的学习记录"></section>
+    <div id="chat-view" hidden>
       <section class="playback" aria-label="模拟讲稿控制">
-        <div class="playback-top"><div><span class="dot"></span>模拟发言</div><span id="timecode"></span></div>
+        <div class="playback-top"><div><span class="dot"></span>模拟发言</div><span id="timecode"></span><button type="button" id="end-demo">结束模拟讲授</button></div>
         <div class="playback-controls"><select id="segment" aria-label="切换讲稿片段"></select><button id="transport" type="button">▶ 播放</button><button id="sound" type="button" aria-pressed="false">静音</button></div>
         <p id="live-line" hidden></p><div class="progress-track"><div id="play-progress"></div></div>
       </section>
       <section id="thread" role="log" aria-label="助手对话" aria-live="polite" aria-relevant="additions"></section>
       <button id="latest" type="button" hidden>查看新消息 ↓</button>
       <div class="compose"><div class="prompts"><button type="button" id="ask-treatment">这类患者能用药么？</button><button type="button" id="ask-source">看相关文献</button><button type="button" id="ask-model">模型怎么看？</button></div>
-        <form id="ask"><input id="question" aria-label="向会议助手提问" aria-describedby="ask-note" placeholder="私下问助手…" maxlength="240" autocomplete="off"><button type="submit" aria-label="发送问题" disabled>↑</button></form><p id="ask-note">回复仅自己可见，问题匿名列入会末 Q&amp;A。</p></div>
+        <form id="ask"><input id="question" aria-label="向会议助手提问" aria-describedby="ask-note" placeholder="私下问助手…" maxlength="240" autocomplete="off"><button type="submit" aria-label="发送问题" disabled>↑</button></form><p id="ask-note">私聊仅自己可见，可自行选择匿名提交问题。</p></div>
     </div>
     <section id="reader" hidden aria-label="资料阅读器"><div class="reader-nav"><button type="button" id="go-back">‹ 返回对话</button><span id="reader-label"></span><span id="unread" hidden></span></div>
       <div id="reader-scroll"><section id="qa-board" hidden aria-label="匿名提问与会末汇总"></section><article id="doc" hidden></article><section id="library" hidden></section><div id="atlas-wrap" hidden><section id="breast-conference-atlas" lang="zh-CN" aria-label="乳腺癌会议三维图谱">
@@ -977,7 +1003,7 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
   const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
   const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
   const now=()=>Math.min(total,elapsed+(playing?(performance.now()-started)/1000:0));
-  const queueKey='breast-conference.qa.v1';
+  const queueKey='breast-conference.doctor-questions.v1';
   const board=$('qa-board');
   const seeds=[
     {id:1, topic:'breast', scene:'breast', time:8, text:'小叶和导管在剖面上怎么区分？', example:true, answered:false},
@@ -985,15 +1011,16 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
   ];
   function readQuestions(){
     try{
-      const saved=JSON.parse(sessionStorage.getItem(queueKey));
+      const saved=JSON.parse(sessionStorage.getItem(queueKey)||sessionStorage.getItem('breast-conference.qa.v1'));
       if(Array.isArray(saved)&&saved.length&&saved.every(q=>q&&Number.isSafeInteger(q.id)&&ids.includes(q.topic)&&ids.includes(q.scene)&&Number.isFinite(q.time)&&typeof q.text==='string'))return saved;
     }catch{}
     return seeds.map(q=>({...q}));
   }
   const questions=readQuestions();
   function updateQuestions(){
-    $('qa-count').textContent=questions.length;
-    $('qa-open').setAttribute('aria-label','匿名 Q&A，共 '+questions.length+' 个问题');
+    const count=questions.filter(q=>q.example||q.shared).length;
+    $('qa-count').textContent=count;
+    $('qa-open').setAttribute('aria-label','匿名 Q&A，共 '+count+' 个问题');
     try{sessionStorage.setItem(queueKey,JSON.stringify(questions));}catch{}
   }
   function lineAt(scene,time){
@@ -1031,6 +1058,7 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
     contextLine.append(el('summary','','发言回顾 · '+clock(q.time)+' · '+topics[q.scene].label),el('blockquote','',lineFor(q)));
     if(q.scene!==q.topic)contextLine.append(el('small','','问题讨论的是「'+topics[q.topic].label+'」。'));
     item.append(contextLine);
+    if(!host&&!q.example)item.append(shareButton(q));
     if(host){
       const button=el('button','resolve',q.answered?'撤回标记':'标为已口头解答');
       button.type='button';button.dataset.resolve=q.id;item.append(button);
@@ -1038,13 +1066,14 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
     return item;
   }
   function renderBoard(host){
-    const pending=questions.filter(q=>!q.answered).length;
+    const visible=questions.filter(q=>q.example||q.shared);
+    const pending=visible.filter(q=>!q.answered).length;
     const heading=el('div','qa-heading');
     heading.append(el('div','kicker',host?'主讲视图 · 演示':'参会视图 · 演示'),el('h2','',host?'会末问题汇总':'匿名 Q&A'),
-      el('p','',host?'按议题逐组讨论，口头答复后可标记进度。':'汇集本场匿名问题，供主讲人在会末统一解答。'),
-      qaButton(host?'返回匿名列表':'预览主讲汇总',host?'qa':'qa-summary','qa-switch'));
-    board.replaceChildren(heading,el('p','qa-stats','共 '+questions.length+' 个问题　·　'+pending+' 个待答　·　'+(questions.length-pending)+' 个已答'));
-    const ordered=questions.slice().reverse();
+      el('p','',host?'按议题逐组讨论，口头答复后可标记进度。':'经医生选择提交的问题会出现在这里，供会末集中解答。'));
+    if(host)heading.append(qaButton('返回匿名列表','qa','qa-switch'));
+    board.replaceChildren(heading,el('p','qa-stats','共 '+visible.length+' 个问题　·　'+pending+' 个待答　·　'+(visible.length-pending)+' 个已答'));
+    const ordered=visible.slice().reverse();
     if(host){
       for(const topic of ids){
         const group=ordered.filter(q=>q.topic===topic);
@@ -1101,7 +1130,10 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
       excerpt.append(el('summary','','提问时的发言 · '+clock(q.time)),el('blockquote','',lineFor(q)));
       box.append(excerpt);
     }
-    for(const [kind,key] of cards)box.append(actionCard(kind,key));
+    for(const [kind,key] of cards){
+      box.append(actionCard(kind,key));
+      if(kind==='source')box.append(bookmarkButton(key));
+    }
     if(refs.length){
       const sources=el('div','answer-refs');
       for(const ref of refs){
@@ -1112,7 +1144,7 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
     }
     if(q){
       const receipt=el('div','qa-receipt');
-      receipt.append(el('strong','','已匿名列入会末 Q&A'),el('span','','主讲人将在会末集中解答。'),qaButton('查看问题列表','qa'));
+      receipt.dataset.receipt=q.id;renderReceipt(receipt,q);
       box.append(receipt);
     }
     return box;
@@ -1147,6 +1179,7 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
   }
   function searchAndReply(request,hint,topic,q=null){
     const reply=retrieve(request,topic,hint);
+    if(q){q.reply=reply;updateQuestions();}
     const pending=el('div','searching','正在检索示例知识库…');
     const follow=!route&&nearEnd();thread.append(pending);if(follow)thread.scrollTop=thread.scrollHeight;
     window.setTimeout(()=>{
@@ -1171,9 +1204,10 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
       saySpeaker(quote,scene.push);searchAndReply(quote,'lecture',scene.id);
     }
     if(playing&&t>=total){
-      stop();
-      const box=replyNode('本段讲授已结束。匿名问题已按议题汇总，主讲人现在可以逐项解答。');
-      box.append(qaButton('打开会末问题汇总','qa-summary','qa-switch'));addTurn(box);
+      if(!route&&input.value.trim()){
+        stop();$('end-demo').textContent='进入会后复测';
+        agentReply('模拟讲授已结束。你可以先发出正在编辑的问题，再进入会后复测。');
+      }else finishLecture();
     }
   }
   let clipPromise=null;
@@ -1212,25 +1246,35 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
     const d=docs[id];detail.replaceChildren();
     detail.append(el('div','kicker',d.kind+' · '+topics[d.topic].label),el('h2','',d.short),el('p','citation',d.citation),el('h3','','资料摘要'),el('p','',d.note),el('h3','','对照模型阅读'),el('p','',d.look),el('h3','','原始来源'),el('p','citation',d.title));
     const link=el('a','','打开原始来源 ↗');link.href=d.url;link.target='_blank';link.rel='noopener noreferrer';detail.append(link,actionCard('model',d.topic));
+    detail.querySelector('.citation').after(evidenceTools(id));
   }
   function renderLibrary(){
     book.replaceChildren(el('h2','','会议资料库'));
     for(const id of ids){book.append(el('h3','',topics[id].label));for(const key of topics[id].docs)book.append(actionCard('source',key));book.append(actionCard('model',id));}
   }
   function show(next){
+    if(next==='qa-summary')next='qa';
+    if(learn.phase==='pre')next='';
     const [type,key]=next.split('/');
     const qaView=next==='qa'||next==='qa-summary';
     if(next&&!(type==='model'&&ids.includes(key))&&!(type==='source'&&Object.prototype.hasOwnProperty.call(docs,key))&&next!=='library'&&!qaView)next='';
     if(!route&&next){chatScroll=thread.scrollTop;resumeFocus=document.activeElement;}
-    route=next;const active=Boolean(next);$('chat-view').hidden=active;$('reader').hidden=!active;
+    route=next;const active=Boolean(next);
+    $('chat-view').hidden=active||learn.phase!=='live';$('reader').hidden=!active;
+    $('learning').hidden=active||learn.phase==='live';
+    renderPhaseHeader();
+    if(!active&&learn.phase!=='live')renderLearning();
     $('atlas-wrap').hidden=!active||type!=='model';detail.hidden=!active||type!=='source';book.hidden=next!=='library';board.hidden=!qaView;
     if(active){
       $('reader-label').textContent=qaView?'会末 Q&A':type==='model'?'三维模型':type==='source'?'知识库资料':'全部资料';
       if(qaView)renderBoard(next==='qa-summary');
       if(type==='model')root.dispatchEvent(new CustomEvent('meeting:select-model',{detail:{id:key,mode:topics[key].mode}}));
       if(type==='source')renderDoc(key);if(type==='library')renderLibrary();
+      if(learn.phase==='live'&&(type==='source'||type==='model')&&!learn.opened.includes(next)){
+        learn.opened.push(next);saveLearn();
+      }
       scroller.scrollTop=0;$('go-back').focus({preventScroll:true});
-    }else{
+    }else if(learn.phase==='live'){
       thread.scrollTop=chatScroll;if(resumeFocus&&resumeFocus.isConnected)resumeFocus.focus({preventScroll:true});
       $('latest').hidden=!unread||nearEnd();if(nearEnd())markRead();
     }
@@ -1243,11 +1287,227 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
     const refersToLecture=followLecture||/主讲|这页|这段发言|刚才的发言/.test(cleaned);
     const topic=identify(cleaned)||(refersToLecture||scene.id!==lastScene?scene.id:context);
     context=topic;
-    const q={id:questions[questions.length-1].id+1,scene:scene.id,topic,time,text:cleaned,answered:false};
+    const q={id:questions[questions.length-1].id+1,scene:scene.id,topic,time,text:cleaned,answered:false,shared:false};
     questions.push(q);updateQuestions();
     const box=el('div','turn doctor');box.append(el('p','',cleaned));addTurn(box,true);
     input.value='';$('ask').querySelector('button').disabled=true;markRead();searchAndReply(cleaned,'question',topic,q);
   }
+  const survey=[
+    {title:'导管病变',question:'哪项病理表现支持病变已从导管内向周围组织浸润？',options:['异常细胞局限在导管内','异常细胞越过导管边界进入间质','仅观察到导管分支'],correct:1,source:'dcis',reason:'区分原位与浸润时，要看病变细胞是否已进入周围组织。'},
+    {title:'前哨淋巴结',question:'示踪剂到达一枚前哨淋巴结，能从中判断什么？',options:['这枚淋巴结已发生转移','这枚淋巴结没有转移','它位于引流路径上，转移情况需病理检查'],correct:2,source:'sentinel',reason:'示踪帮助定位取样，病理检查用于判断淋巴结中是否有癌细胞。'}
+  ];
+  const learnKey='breast-conference.doctor-learning.v1';
+  function readLearn(){
+    const blank={phase:'pre',pre:[],post:[],entries:{},opened:[],position:0};
+    try{
+      const data=JSON.parse(sessionStorage.getItem(learnKey));
+      if(data&&['pre','live','post','review'].includes(data.phase)&&Array.isArray(data.pre)&&Array.isArray(data.post)&&Array.isArray(data.opened)&&data.entries&&typeof data.entries==='object')return {...blank,...data};
+    }catch{}
+    return blank;
+  }
+  const learn=readLearn();
+  function saveLearn(){try{sessionStorage.setItem(learnKey,JSON.stringify(learn));}catch{}}
+  function button(text,click,cls='resolve'){
+    const b=el('button',cls,text);b.type='button';b.onclick=click;return b;
+  }
+  function shareButton(q){
+    const b=button(q.shared?'撤回匿名问题':'匿名请主讲解答',()=>{
+      q.shared=!q.shared;q.answered=false;updateQuestions();
+      for(const node of thread.querySelectorAll('[data-receipt="'+q.id+'"]'))renderReceipt(node,q);
+      if(route==='qa')renderBoard(false);
+      if(learn.phase==='review'&&!route)renderLearning();
+    });
+    b.setAttribute('aria-pressed',String(!!q.shared));return b;
+  }
+  function renderReceipt(node,q){
+    node.replaceChildren(el('strong','',q.shared?'已匿名列入会末 Q&A':'仅在我的私聊中'),shareButton(q));
+    if(q.shared)node.append(qaButton('查看匿名列表','qa'));
+  }
+  const scopeNotes={
+    anatomy:'适合对照乳腺解剖结构',dcis:'适合复习导管原位病变的定义与边界',
+    b32:'研究纳入临床腋窝淋巴结阴性患者，本篇重点报告前哨结病理阴性组',
+    sentinel:'适合了解前哨结定位、取样和病理检查',cho:'用于理解 HER2 胞外区与 Fab 的结构证据',
+    structure:'用于查看 1N8Z 实验结构的分子链与结合界面'
+  };
+  function entryFor(id){
+    if(!learn.entries[id]){
+      const anchor=lecture.find(s=>s.id===docs[id].topic);
+      const inMeeting=learn.phase==='live',time=inMeeting?now():anchor.push;
+      learn.entries[id]={saved:false,note:'',time,scene:inMeeting?sceneAt(time).id:anchor.id,inMeeting};
+    }
+    return learn.entries[id];
+  }
+  function bookmarkButton(id){
+    const b=button('',()=>{
+      const item=entryFor(id);item.saved=!item.saved;saveLearn();
+      for(const other of document.querySelectorAll('[data-bookmark="'+id+'"]'))paintBookmark(other,id);
+    },'bookmark');
+    b.dataset.bookmark=id;paintBookmark(b,id);return b;
+  }
+  function paintBookmark(b,id){
+    const saved=!!learn.entries[id]?.saved;
+    b.textContent=saved?'已收藏':'收藏文献资料';b.setAttribute('aria-pressed',String(saved));
+  }
+  function evidenceTools(id){
+    const wrap=el('section','evidence-tools');
+    const citation=el('p','',scopeNotes[id]+'。');
+    const fold=el('details','note-editor'),label=el('label','','我的笔记'),area=el('textarea');
+    area.rows=2;area.maxLength=800;area.placeholder='记下想在会后复习的内容';area.value=learn.entries[id]?.note||'';
+    const feedback=el('small','',area.value?'笔记已保存':'');
+    area.oninput=()=>{const item=entryFor(id);item.note=area.value;saveLearn();feedback.textContent=area.value.trim()?'笔记已保存':'笔记已清空';};
+    label.append(area);fold.append(el('summary','',area.value?'查看或编辑我的笔记':'写个人笔记'),label,feedback);
+    wrap.append(el('small','','教学摘录 · 2026-12-03 整理'),citation,bookmarkButton(id),fold);
+    return wrap;
+  }
+  const learning=$('learning');
+  function renderPhaseHeader(){
+    const phase=learn.phase,index=phase==='pre'?0:phase==='live'?1:2;
+    document.querySelectorAll('.journey li').forEach((item,i)=>{
+      if(i===index)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');
+    });
+    document.querySelector('.agent-tools').hidden=phase!=='live';
+    $('go-back').textContent=phase==='review'?'‹ 返回复习包':phase==='post'?'‹ 进入会后复测':'‹ 返回对话';
+    if(phase==='live')return;
+    const pre=phase==='pre';
+    $('slide-area').textContent=pre?'会前 · 医生学习场':'会后 · 个人学习记录';
+    $('slide-title').textContent=pre?'乳腺癌专题研讨会':'回看本场研讨';
+    $('slide-note').textContent=pre?'本场讨论组织病理、前哨淋巴引流与 HER2 抗体结合。':'回顾资料、重看模型，核对自己在会前与会后的回答。';
+    $('slide-image').src=art.breast;$('slide-image').alt='乳腺组织剖面教学图';
+    $('slide-figure').textContent='乳腺组织剖面';
+    document.querySelector('.slide-bottom').hidden=true;
+    document.querySelector('.talk-top > span:last-child').textContent=pre?'会前准备':'会议已结束';
+  }
+  function surveyForm(phase){
+    const pre=phase==='pre',form=el('form','survey'),heading=el('header','learning-title');
+    heading.append(el('span','kicker','乳腺癌专题研讨会'),el('h2','',pre?'会前自测':'会后复测'),
+      el('p','',pre?'用两道题记录你现在的判断。整场讲授结束后，再回答同一组题。':'再做一次会前的两道题，提交后可逐题对照并查看依据。'));
+    form.append(heading);
+    survey.forEach((test,i)=>{
+      const field=el('fieldset','test-card');field.append(el('legend','',test.title),el('p','test-question',test.question));
+      test.options.forEach((text,k)=>{
+        const row=el('label','option-row'),radio=el('input');radio.type='radio';radio.name='item-'+i;radio.value=k;
+        radio.checked=learn[phase][i]===k;
+        radio.onchange=()=>{learn[phase][i]=k;saveLearn();};row.append(radio,el('span','',text));field.append(row);
+      });
+      form.append(field);
+    });
+    const submit=el('button','qa-switch',pre?'保存作答并进入会中':'提交并查看复习包');submit.type='submit';
+    const skip=button(pre?'跳过自测，直接入会':'跳过复测，查看复习包',()=>completeSurvey(pre,true),'subtle-action');
+    form.append(submit,skip,el('p','fineprint','未作答的题目会单独标出。'));
+    form.onsubmit=e=>{e.preventDefault();completeSurvey(pre,false);};
+    return form;
+  }
+  function completeSurvey(pre,skip){
+    if(learn.phase!==(pre?'pre':'post'))return;
+    if(skip)learn[learn.phase]=[];
+    learn.phase=pre?'live':'review';saveLearn();
+    history.replaceState(null,'',location.pathname+location.search);show('');
+    if(pre){
+      document.querySelector('.slide-bottom').hidden=false;
+      document.querySelector('.talk-top > span:last-child').textContent='讲稿预览';
+      elapsed=0;lastCue='';draw(true);play();
+    }
+  }
+  function finishLecture(){
+    if(learn.phase!=='live')return;
+    stop();learn.phase='post';saveLearn();
+    if(route){renderPhaseHeader();$('unread').textContent='讲授结束，可进入复测';$('unread').hidden=false;}
+    else show('');
+  }
+  function renderLearning(){
+    learning.replaceChildren(learn.phase==='review'?reviewPack():surveyForm(learn.phase));
+    learning.scrollTop=0;
+  }
+  function myQuestions(){return questions.filter(q=>!q.example);}
+  function myEntries(){return Object.entries(learn.entries).filter(([id,e])=>docs[id]&&(e.saved||e.note.trim()));}
+  function paired(i){return Number.isInteger(learn.pre[i])&&Number.isInteger(learn.post[i]);}
+  function choice(i,phase){return survey[i].options[learn[phase][i]]||'未作答';}
+  function pairLabel(i){
+    if(!paired(i))return '未配对';
+    return learn.pre[i]===learn.post[i]?'选择相同':'选择有变化';
+  }
+  function pairedResult(){
+    const matches=survey.map((_,i)=>i).filter(paired);
+    if(!matches.length)return '没有两次均作答的题目。';
+    const correct=phase=>matches.filter(i=>learn[phase][i]===survey[i].correct).length;
+    return '在两次均作答的 '+matches.length+' 题中，会前答对 '+correct('pre')+' 题，会后答对 '+correct('post')+' 题。';
+  }
+  function reviewPack(){
+    const pack=el('article','review-pack'),head=el('header','learning-title');
+    const pairedCount=survey.filter((_,i)=>paired(i)).length;
+    head.append(el('span','kicker','乳腺癌专题研讨会 · 个人记录'),el('h2','','我的复习包'),
+      el('p','','已配对 '+pairedCount+' / '+survey.length+' 题 · 会中打开 '+learn.opened.filter(r=>r.startsWith('source/')).length+' 份资料、'+learn.opened.filter(r=>r.startsWith('model/')).length+' 个模型。'));
+    const download=button('下载个人复习包',downloadPack,'qa-switch');head.append(download);
+    pack.append(head,el('h3','','会前与会后作答'),el('p','fineprint',pairedResult()));
+    survey.forEach((t,i)=>{
+      const card=el('section','pack-card');card.append(el('small','kicker',t.title+' · '+pairLabel(i)),el('h4','',t.question),el('p','','会前　'+choice(i,'pre')),el('p','','会后　'+choice(i,'post')));
+      const more=el('details','qa-context');more.append(el('summary','','参考答案与依据'),el('p','','参考答案　'+t.options[t.correct]),el('p','',t.reason),actionCard('source',t.source));card.append(more);pack.append(card);
+    });
+    pack.append(el('h3','','我的收藏与笔记'));
+    const entries=myEntries();
+    if(!entries.length)pack.append(el('p','empty-note','本场没有收藏或笔记。'));
+    for(const [id,e] of entries){
+      const d=docs[id],card=el('section','pack-card');
+      card.append(el('small','kicker',topics[d.topic].label+(e.saved?' · 已收藏':'')),actionCard('source',id));
+      if(e.note.trim())card.append(el('p','personal-note',e.note));
+      const quote=el('details','qa-context');quote.append(el('summary','',(e.inMeeting?'首次收藏或笔记时的发言':'相关发言')+' · '+clock(e.time)),el('blockquote','',lineFor({scene:e.scene||d.topic,time:e.time})));
+      card.append(quote,actionCard('model',d.topic));pack.append(card);
+    }
+    const mine=myQuestions();pack.append(el('h3','','我的私密问答'));
+    if(!mine.length)pack.append(el('p','empty-note','本场没有私聊提问。'));
+    for(const q of mine){
+      const fold=el('details','pack-card private-record'),r=q.reply||retrieve(q.text,q.topic,'question');
+      fold.append(el('summary','',q.text),el('small','kicker',topics[q.topic].label+' · '+(q.shared?'问题已匿名提交':'仅自己可见')),el('p','',r.text));
+      for(const id of r.refs||[]){const [title,url]=clinicalSources[id],a=el('a','source-url',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';fold.append(a);}
+      for(const [kind,key] of r.cards||[])fold.append(actionCard(kind,key));
+      if(q.shared)fold.append(shareButton(q));pack.append(fold);
+    }
+    const recap=el('details','pack-card');
+    recap.append(el('summary','','本场讲稿要点与四个模型'));
+    for(const id of ids){recap.append(el('h4','',topics[id].slide),el('p','',topics[id].info),actionCard('model',id));}
+    pack.append(el('h3','','会议回顾'),recap,el('p','fineprint','学习记录保留在当前标签页。下载的文本含个人笔记、私聊与资料链接，可留在本机复习。'));
+    return pack;
+  }
+  function downloadPack(){
+    const home='https://xhuandy666.github.io/meeting-sidebar-test/';
+    const lines=['乳腺癌专题研讨会｜我的复习包','','会前与会后作答',pairedResult()];
+    survey.forEach((t,i)=>lines.push(t.question, '会前：'+choice(i,'pre'),'会后：'+choice(i,'post'),pairLabel(i),'参考：'+t.options[t.correct]+'。'+t.reason,docs[t.source].url,''));
+    lines.push('会中打开的不同资料：'+learn.opened.filter(r=>r.startsWith('source/')).length+' 份；不同模型：'+learn.opened.filter(r=>r.startsWith('model/')).length+' 个。','','我的收藏与笔记');
+    if(!myEntries().length)lines.push('本场没有收藏或笔记。');
+    for(const [id,e] of myEntries()){
+      const d=docs[id];lines.push(d.short+(e.saved?'（已收藏）':''),d.citation,d.url);
+      if(e.note.trim())lines.push('我的笔记：'+e.note);
+      lines.push((e.inMeeting?'首次收藏或笔记时的发言 ':'相关发言 ')+clock(e.time)+'　'+lineFor({scene:e.scene||d.topic,time:e.time}),home+'#model/'+d.topic,'');
+    }
+    lines.push('我的私密问答');
+    if(!myQuestions().length)lines.push('本场没有私聊提问。');
+    for(const q of myQuestions()){
+      const r=q.reply||retrieve(q.text,q.topic,'question');
+      lines.push(clock(q.time)+'　'+q.text,q.shared?'问题已匿名提交':'仅自己可见','助手初步回应：'+r.text);
+      for(const ref of r.refs||[])lines.push(clinicalSources[ref].join('　'));
+      for(const [kind,key] of r.cards||[])lines.push(kind==='source'?docs[key].url:home+'#model/'+key);
+      lines.push('');
+    }
+    lines.push('本场讲稿要点');
+    for(const id of ids)lines.push(topics[id].label,topics[id].info,home+'#model/'+id,'');
+    const url=URL.createObjectURL(new Blob(['\uFEFF',lines.join('\n')],{type:'text/plain;charset=utf-8'}));
+    const a=el('a');a.href=url;a.download='乳腺癌研讨会-我的复习包.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }
+  function initDoctor(){
+    const firstRoute=location.hash.slice(1);
+    if(learn.phase==='pre'&&/^(model|source)\//.test(firstRoute)){learn.phase='live';saveLearn();}
+    updateQuestions();updateSound();
+    if(learn.phase==='live'){
+      elapsed=Math.min(total,Math.max(0,Number(learn.position)||0));draw(true);
+      for(const q of questions.filter(q=>!q.example)){
+        const own=el('div','turn doctor');own.append(el('p','',q.text));thread.append(own);
+        const r=q.reply||retrieve(q.text,q.topic,'question');
+        thread.append(replyNode(r.text,r.cards,q,r.refs));
+      }
+    }
+    show(firstRoute);
+  }
+  $('end-demo').onclick=finishLecture;
   for(const id of ids){const opt=el('option','',topics[id].label);opt.value=id;$('segment').append(opt);}
   $('segment').onchange=e=>pickTopic(e.target.value);$('transport').onclick=play;
   $('sound').onclick=()=>{sound=!sound;updateSound();audioSync();};
@@ -1261,9 +1521,9 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
   $('ask-treatment').onclick=()=>ask('这类患者能用药么？',true);
   $('ask-source').onclick=()=>ask('刚才这个主题有哪些资料来源？');$('ask-model').onclick=()=>ask('这个模型怎么看？');
   window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
-  window.addEventListener('pagehide',()=>{if(playing)stop();});
+  window.addEventListener('pagehide',()=>{if(playing)stop();if(learn.phase==='live'){learn.position=now();saveLearn();}});
   let lastScene='';
-  updateQuestions();updateSound();draw(true);if(location.hash.length>1)show(location.hash.slice(1));
+  initDoctor();
 })();
 </script>
 </body></html>
