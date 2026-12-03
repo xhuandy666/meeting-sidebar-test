@@ -1,5 +1,6 @@
-<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>乳腺图谱 · 会中测试</title><style>body{margin:0;background:#e8ebe6;}@media(min-width:760px){body{padding:22px 16px}#breast-conference-atlas{border-radius:14px;box-shadow:0 12px 70px #253a3110}}</style><meta name="robots" content="noindex,nofollow"><link rel="icon" href="./icon.png"></head><body><style>#breast-conference-atlas{box-sizing:border-box;max-width:1152px;margin:auto;--ink:#242f30;--mute:#576969;--green:#246655;--line:#d4d8d1;--paper:#faf9f5;color:var(--ink);background:var(--paper);padding:24px clamp(14px,3vw,40px) 18px;font:15px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;text-align:left;color-scheme:light}
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>会议助手 · 乳腺癌专题研讨会</title><link rel="icon" href="./icon.png">
+<style>#breast-conference-atlas{box-sizing:border-box;max-width:1152px;margin:auto;--ink:#242f30;--mute:#576969;--green:#246655;--line:#d4d8d1;--paper:#faf9f5;color:var(--ink);background:var(--paper);padding:24px clamp(14px,3vw,40px) 18px;font:15px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;text-align:left;color-scheme:light}
 #breast-conference-atlas *{box-sizing:border-box}
 #breast-conference-atlas [hidden]{display:none!important}
 #breast-conference-atlas button,#breast-conference-atlas textarea,#breast-conference-atlas input{font:inherit}
@@ -55,14 +56,62 @@
 
 #breast-conference-atlas .pair-choice{display:block;margin:9px 0 6px;font-size:12px;color:var(--mute)}
 #breast-conference-atlas .pair-choice select{display:block;max-width:100%;width:100%;font-family:inherit;font-size:13px;margin-top:4px;color:var(--ink);padding:6px 4px;border:1px solid var(--line);border-radius:5px;background:var(--paper)}
-</style>
-<section id="breast-conference-atlas" lang="zh-CN" aria-label="乳腺癌会议三维图谱">
-<header class="mast"><div class="signature">会中测试</div><h1>乳腺癌三维图谱</h1></header>
-<section id="sample" aria-label="模拟讲稿推卡测试">
-<div class="sample-top"><button type="button" id="test-play">▶ 播放测试讲稿</button><label><input type="checkbox" id="test-sound"> 有声</label><output id="clock" aria-label="示例进度">0:00 / 1:22</output></div>
-<p id="sample-caption">用预录讲稿测试自动推卡，也可直接选择下方模型。</p>
-<div id="sample-hit" aria-live="polite" hidden><div><small>讲稿匹配</small><b id="hit-label"></b></div><button type="button" id="open-hit">打开模型</button></div>
-</section><nav class="plates" aria-label="选择三维模型"></nav>
+
+html,body{background:#faf9f5!important;margin:0!important;padding:0!important}
+#breast-conference-atlas{max-width:560px;padding:12px 10px;border-radius:0!important;box-shadow:none!important;margin:auto}
+#breast-conference-atlas .mast{display:flex;align-items:center;gap:9px;padding-bottom:9px}
+#breast-conference-atlas .mast h1{font-size:21px}
+#breast-conference-atlas .signature{font-size:11px}
+#breast-conference-atlas .workspace{display:block}
+#breast-conference-atlas .plates{gap:4px;margin:9px 0}
+#breast-conference-atlas .plates button{display:flex;flex-direction:column;padding:4px;align-items:stretch;text-align:center;font-size:12px;gap:4px}
+#breast-conference-atlas .plates img{width:100%;height:38px}
+#breast-conference-atlas .stage canvas,#breast-conference-atlas .stage .still{height:clamp(178px,55vw,244px)}
+#breast-conference-atlas .inspector{margin-top:8px}
+#breast-conference-atlas .scale{display:none}
+#breast-conference-atlas h2{font-size:22px}
+#breast-conference-atlas .question{font-size:13px;margin:3px 0 8px}
+#breast-conference-atlas .reading{font-size:13px}
+
+:root{color-scheme:light;--ink:#193d38;--body:#283d39;--muted:#536e67;--line:#d7e1d9;--paper:#fbfcf8;--green:#176454;--serif:"Hedvig Letters Serif","Songti SC","Noto Serif CJK SC",Georgia,serif;--sans:"DM Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#e9efe9;color:var(--body);font-family:var(--sans)}button,select,input{font:inherit}button,select{cursor:pointer}button{color:inherit}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #269779;outline-offset:2px}button:disabled{cursor:default;opacity:.45}[hidden]{display:none!important}
+.meeting-app{height:100vh;height:100dvh;display:flex;align-items:stretch;min-width:0}.assistant-panel{position:relative;display:flex;flex:1 1 auto;flex-direction:column;min-width:0;min-height:0;background:var(--paper);overflow:hidden}.talk-preview{display:none}
+.agent-head{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:13px 16px;background:#fff}.agent-head h1{font-size:19px;line-height:1.15;color:var(--ink);margin:0;letter-spacing:.04em}.agent-head p{font-size:11px;color:var(--muted);margin:4px 0 0}.agent-mark,.mini-mark{display:flex;align-items:center;justify-content:center;gap:3px;background:#174f44;color:#fff;border-radius:10px;flex:none}.agent-mark{width:38px;height:38px}.agent-mark i{display:block;width:3px;background:#c4edcc;border-radius:3px;height:10px}.agent-mark i:nth-child(2){height:22px}.agent-mark i:nth-child(3){height:17px}.agent-mark i:nth-child(4){height:8px}
+.text-button,.reader-nav button{background:none;border:0;color:var(--green);font-weight:650;font-size:12px}.text-button{margin-left:auto;padding:8px 0 8px 12px}
+#chat-view,#reader{display:flex;flex:1;flex-direction:column;min-height:0;position:relative}.playback{margin:10px 13px 5px;border:1px solid #d4e0d6;border-radius:11px;overflow:hidden;background:#eef4ec}.playback-top,.playback-controls{display:flex;align-items:center;gap:6px;padding:0 10px}.playback-top{padding-top:7px;justify-content:space-between;font-size:10px;color:#4b6b60}.dot{display:inline-block;width:6px;height:6px;background:#498567;border-radius:100%;margin-right:5px}.playback-top #timecode{font:10px/1.3 ui-monospace,monospace}.playback-controls{padding-top:4px;padding-bottom:6px}.playback select{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font-size:13px;font-weight:650;padding:3px 0}.playback button{border:0;padding:4px 6px;border-radius:5px;background:#fff;color:#25594b;font-size:11px}.playback button[aria-pressed=true]{background:#cde1d3}.progress-track{height:2px;background:#dce7dc}.progress-track div{height:100%;background:#59927a;transition:width .2s}
+#thread{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 14px 17px;scrollbar-width:thin}.turn{margin:0 0 14px;animation:appear .17s ease-out}.turn:last-child{margin-bottom:0}@keyframes appear{from{opacity:.25;transform:translateY(3px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.turn{animation:none}}
+.role-name{display:flex;align-items:center;gap:7px;font-weight:700;color:#315d50;font-size:11px;margin:0 0 6px}.mini-mark{width:19px;height:19px;border-radius:6px;font-weight:700;font-size:11px;color:#c1e5c9}.utterance{border-left:2px solid #99b4a5;padding:0 0 0 9px;margin:0;color:#53695f;font-size:12px;line-height:1.65}.utterance b{display:block;color:#628073;font:10px/1.8 var(--sans);letter-spacing:.04em}.answer{font-size:13.5px;line-height:1.66;color:var(--ink);margin:3px 0 8px}.doctor{display:flex;justify-content:flex-end}.doctor p{background:#dceee2;color:#164737;max-width:88%;padding:8px 12px;border-radius:11px 11px 2px 11px;margin:0;font-size:13px;overflow-wrap:anywhere}.searching{color:var(--muted);font-size:12px}
+.resource{width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;gap:10px;padding:9px 10px;background:white;color:var(--ink);margin:6px 0 0;min-height:56px}.resource:hover{border-color:#85a795;background:#f6faf6}.resource .content{flex:1;min-width:0}.resource small{display:block;color:var(--muted);font-size:10px;line-height:1.4}.resource strong{display:block;font-weight:650;font-size:13px;line-height:1.48;margin-top:2px}.resource .chev{color:#648073;font-size:18px;line-height:1}.doc-mark{display:grid;place-items:center;width:37px;height:41px;border:1px solid #d6dfcb;background:#f0f3e6;color:#687747;border-radius:4px;font:650 14px var(--serif);flex:none}.model-card{padding:0;overflow:hidden;background:#eff5ee}.model-card .thumb{width:31%;max-width:120px;align-self:stretch;min-height:76px;background:#25403e;object-fit:cover}.model-card .chev{margin-right:10px}.model-card small{color:#426b5d}.model-card .model-action{display:inline-block;margin-top:3px;color:#19604c;font-size:11px;font-weight:600}
+.compose{border-top:1px solid var(--line);background:#fff;padding:9px 13px max(10px,env(safe-area-inset-bottom));flex:none}.prompts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px}.prompts button{border:1px solid #d8e5db;background:#f7faf5;color:#446957;border-radius:15px;padding:4px 9px;font-size:11px}.compose form{border:1px solid #b7cec0;background:#fcfdfa;display:flex;align-items:center;border-radius:11px;padding:4px}.compose input{border:0;background:transparent;flex:1;min-width:0;padding:6px;color:var(--ink);font-size:13px}.compose form button{width:32px;height:30px;border:0;background:var(--green);color:#fff;font-size:21px;border-radius:7px;line-height:1}.compose form button:disabled{background:#aec1b4;opacity:1}#latest{position:absolute;bottom:90px;right:13px;background:#285d4c;border:0;color:#fff;border-radius:15px;padding:5px 12px;font-size:12px;z-index:2}
+.reader-nav{display:flex;align-items:center;gap:9px;background:#edf4ed;border-bottom:1px solid var(--line);padding:8px 13px;min-height:42px}.reader-nav button{padding:5px 0}.reader-nav span{font-size:11px;color:var(--muted)}#unread{margin-left:auto;background:#d5e7d3;border-radius:11px;padding:3px 7px}#reader-scroll{flex:1;overflow:auto;overscroll-behavior:contain;min-height:0}#doc,#library{padding:19px 16px 28px}.kicker{color:var(--muted);font:600 11px var(--sans);margin:0 0 7px}#doc h2,#library h2{font:600 23px/1.35 var(--serif);color:var(--ink);margin:0 0 13px}#doc h3,#library h3{color:var(--ink);font-size:14px;margin:21px 0 8px}#doc p{font-size:14px;line-height:1.75;color:#39564d;margin:6px 0}#doc .citation{color:#62766c;font-size:12px;overflow-wrap:anywhere}#doc a{display:inline-block;margin:11px 0;color:var(--green);font-size:13px;text-underline-offset:3px}#doc .resource{margin-top:12px}#library .resource{margin-top:5px}
+#atlas-wrap #breast-conference-atlas{max-width:none;margin:0;padding:12px;box-shadow:none;border-radius:0;background:var(--paper)}#atlas-wrap .mast,#atlas-wrap .plates{display:none}#atlas-wrap #breast-conference-atlas .workspace{display:block}#atlas-wrap #breast-conference-atlas .stage canvas,#atlas-wrap #breast-conference-atlas .stage .still{height:clamp(205px,59vw,295px)}#atlas-wrap .inspector{margin-top:12px}#atlas-wrap #breast-conference-atlas footer{font-size:11px}
+@media(min-width:840px){.meeting-app{max-width:1680px;margin:auto;padding:21px;gap:18px}.assistant-panel{flex:0 0 clamp(355px,30vw,450px);border-radius:16px;border:1px solid #cddbd0;box-shadow:0 12px 40px #2544390e}.talk-preview{display:flex;flex:1;min-width:0;flex-direction:column;overflow:auto;gap:16px;padding:clamp(20px,3vw,52px);border-radius:16px;background:#132f2b;color:#ecf1dc}.talk-top{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#aec7b6;font-size:12px;border-bottom:1px solid #426154;padding-bottom:16px}.conference-mark{font-weight:650;color:#e6eedc}.slide{display:flex;flex:1;min-height:0;flex-direction:column}.slide-copy{position:relative;z-index:1}.slide-copy span{font-size:12px;color:#b3ccaf;letter-spacing:.12em}.slide-copy h1{font:500 clamp(28px,3.6vw,60px)/1.13 var(--serif);margin:9px 0 10px;letter-spacing:-.03em}.slide-copy p{max-width:33em;font-size:14px;line-height:1.7;margin:0;color:#c2d2c4}.slide figure{flex:1;min-height:120px;position:relative;display:flex;justify-content:center;margin:12px 0 0;overflow:hidden;background:#203b38;border-radius:8px}.slide img{width:100%;height:100%;position:absolute;object-fit:contain}.slide figcaption{position:absolute;bottom:8px;left:10px;font-size:11px;background:#19382ddf;border-radius:5px;padding:4px 7px;color:#e1eadf}.slide-bottom{display:flex;gap:14px;border-top:1px solid #426154;padding-top:14px}.slide-bottom span{white-space:nowrap;color:#a6c9a7;font-size:11px}.slide-bottom p{font:15px/1.65 var(--serif);margin:0}.agent-head{padding:16px 18px}#thread{padding:15px 17px}.compose{padding:11px 15px}}
+@media(max-height:540px){.agent-head{padding-top:7px;padding-bottom:7px}.playback{margin-top:5px}.prompts{display:none}.compose{padding-top:5px;padding-bottom:5px}}
+
+#live-line{margin:0 10px 7px;color:#476558;font-size:11px;line-height:1.5}@media(min-width:840px){#live-line{display:none}}
+</style></head><body>
+<div class="meeting-app">
+  <section class="talk-preview" aria-label="模拟主讲幻灯片">
+    <header class="talk-top"><span class="conference-mark">乳腺癌专题研讨会</span><span>讲稿预览</span></header>
+    <div class="slide"><div class="slide-copy"><span id="slide-area"></span><h1 id="slide-title"></h1><p id="slide-note"></p></div><figure><img id="slide-image" alt=""><figcaption id="slide-figure"></figcaption></figure></div>
+    <div class="slide-bottom"><span>模拟主讲</span><p id="slide-line"></p></div>
+  </section>
+  <main class="assistant-panel" aria-label="乳腺癌会议助手">
+    <header class="agent-head"><div class="agent-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><h1>会议助手</h1><p>乳腺癌专题 · 本地知识库演示</p></div><button id="library-open" type="button" class="text-button">资料库</button></header>
+    <div id="chat-view">
+      <section class="playback" aria-label="模拟讲稿控制">
+        <div class="playback-top"><div><span class="dot"></span>模拟发言</div><span id="timecode"></span></div>
+        <div class="playback-controls"><select id="segment" aria-label="切换讲稿片段"></select><button id="transport" type="button">▶ 播放</button><button id="sound" type="button" aria-pressed="false">静音</button></div>
+        <p id="live-line" hidden></p><div class="progress-track"><div id="play-progress"></div></div>
+      </section>
+      <section id="thread" role="log" aria-label="助手对话" aria-live="polite" aria-relevant="additions"></section>
+      <button id="latest" type="button" hidden>查看新消息 ↓</button>
+      <div class="compose"><div class="prompts"><button type="button" id="ask-source">看相关文献</button><button type="button" id="ask-model">模型怎么看？</button></div>
+        <form id="ask"><input id="question" aria-label="向会议助手提问" placeholder="问刚才的发言、文献或模型…" maxlength="240" autocomplete="off"><button type="submit" aria-label="发送问题" disabled>↑</button></form></div>
+    </div>
+    <section id="reader" hidden aria-label="资料阅读器"><div class="reader-nav"><button type="button" id="go-back">‹ 返回对话</button><span id="reader-label"></span><span id="unread" hidden></span></div>
+      <div id="reader-scroll"><article id="doc" hidden></article><section id="library" hidden></section><div id="atlas-wrap" hidden><section id="breast-conference-atlas" lang="zh-CN" aria-label="乳腺癌会议三维图谱">
+<nav class="plates" aria-label="选择三维模型"></nav>
 <div class="workspace">
   <div class="model-column">
     <div class="stage">
@@ -88,8 +137,12 @@
   <div class="actions"><button class="match" type="button">匹配模型</button><button class="sample" type="button">换个例句</button></div>
   <p class="feedback" aria-live="polite"></p><button class="open-rec" type="button" hidden></button>
 </div></details>
-<footer>教学示意，待医学审校。推卡使用预录讲稿；本页不采集会议声音或参会者信息。</footer>
-<audio id="sample-audio" preload="none" src="./sample.m4a"></audio></section>
+<footer>三维教学示意，待医学审校。</footer>
+</section></div></div>
+    </section>
+  </main>
+</div>
+<audio id="demo-audio" preload="none" src="./sample.m4a"></audio>
 
 <script>
 /*
@@ -864,66 +917,187 @@ q('.open-rec').onclick=()=>{if(recommendation)select(...recommendation);};
 field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback').textContent='';};
 
 })();
-</script><style>html,body{background:#faf9f5!important;margin:0!important;padding:0!important}
-#breast-conference-atlas{max-width:560px;padding:12px 10px;border-radius:0!important;box-shadow:none!important;margin:auto}
-#breast-conference-atlas .mast{display:flex;align-items:center;gap:9px;padding-bottom:9px}
-#breast-conference-atlas .mast h1{font-size:21px}
-#breast-conference-atlas .signature{font-size:11px}
-#breast-conference-atlas .workspace{display:block}
-#breast-conference-atlas .plates{gap:4px;margin:9px 0}
-#breast-conference-atlas .plates button{display:flex;flex-direction:column;padding:4px;align-items:stretch;text-align:center;font-size:12px;gap:4px}
-#breast-conference-atlas .plates img{width:100%;height:38px}
-#breast-conference-atlas .stage canvas,#breast-conference-atlas .stage .still{height:clamp(178px,55vw,244px)}
-#breast-conference-atlas .inspector{margin-top:8px}
-#breast-conference-atlas .scale{display:none}
-#breast-conference-atlas h2{font-size:22px}
-#breast-conference-atlas .question{font-size:13px;margin:3px 0 8px}
-#breast-conference-atlas .reading{font-size:13px}
-#sample{background:#edf3ed;border:1px solid #cddece;border-radius:7px;margin-top:9px;padding:8px 9px;color:#254239}
-#sample .sample-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-#sample button{background:#245e4e;color:#fff;padding:5px 9px;font-size:12px;border-radius:5px}
-#sample label{display:flex;align-items:center;gap:4px;font-size:12px}
-#sample output{margin-left:auto;font:11px/1.5 ui-monospace,monospace}
-#sample-caption{font-size:12px;margin:5px 0 0}
-#sample-hit{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #ccdbcd;margin-top:6px;padding-top:6px}
-#sample-hit small{font-size:10px;margin-right:6px}
-#sample-hit b{font-size:13px;font-weight:600}
-</style><script>(function(){
-const lecture=[{"id":"breast","name":"乳腺解剖","eyebrow":"器官解剖","title":"从小叶追踪到乳头","lines":["各位同道好。先看这张乳腺切面图。","乳腺小叶和输乳导管，是我们今天要辨认的第一组结构。","请从图上粉色的小叶出发，沿着细管向乳头方向追踪。","打开右侧模型，切换到分离视图，导管的分支会看得更清楚。"],"trigger":1,"hint":"分离周围组织，沿一支导管追踪到乳头。","source":"NCI · 乳腺解剖","url":"https://www.cancer.gov/types/breast/what-is-breast-cancer","start":0.0,"times":[0.0,3.099,7.411,11.989],"push":4.7490000000000006,"end":17.356},{"id":"duct","name":"导管病变","eyebrow":"组织病理","title":"病变有没有越过基底膜？","lines":["现在把观察尺度缩小，来看导管的管壁。","导管原位癌的病变细胞局限在导管内。我们沿着基底膜看一圈。","再对照浸润性导管癌，注意紫红色细胞是否已经进入周围间质。","在侧栏里切换两种状态，可以保持相同的观察角度，找到这处边界变化。"],"trigger":1,"hint":"对照原位与浸润，沿基底膜寻找局部缺口。","source":"NCI · 乳腺癌类型","url":"https://www.cancer.gov/types/breast/breast-cancer-types","start":17.356,"times":[17.356,20.643,25.455,30.469],"push":21.843,"end":36.814},{"id":"lymph","name":"前哨引流","eyebrow":"淋巴通路","title":"哪一枚淋巴结最先接收引流？","lines":["接下来从病灶周围出发，看这一支淋巴液流向哪里。","前哨淋巴结，是这条引流路径上的第一站。请跟随图中的绿色管道。","实际情况中，前哨结可能有多枚。模型选择了其中一条示例路径。","可以点击播放示踪，看亮点如何抵达前哨结。是否存在转移，还需要病理检查。"],"trigger":1,"hint":"播放示踪，观察亮点抵达的第一枚淋巴结。","source":"NCI · 前哨淋巴结","url":"https://www.cancer.gov/about-cancer/diagnosis-staging/staging/sentinel-node-biopsy-fact-sheet","start":36.814,"times":[36.814,40.789,46.075,51.429],"push":42.439,"end":58.29},{"id":"her2","name":"HER2 结合","eyebrow":"分子结构","title":"抗体片段在哪里接触 HER2？","lines":["最后看分子尺度，把注意力放在屏幕上的两组彩色结构。","曲妥珠单抗的抗原结合片段，与人表皮生长因子受体二的胞外区形成复合物。","青绿色是受体，玫瑰色和金色分别代表抗体片段的重链和轻链。","打开结合界面，可以在这份晶体结构中查看近距原子对。今天的四个模型都可以留在侧栏里继续探索。"],"trigger":1,"hint":"放大结合界面，查看 Fab 与受体之间的近距原子对。","source":"RCSB PDB · 1N8Z","url":"https://www.rcsb.org/structure/1N8Z","start":58.29,"times":[58.29,62.685,68.98,74.139],"push":64.33500000000001,"end":82.455}];
-const by=id=>document.getElementById(id);
-const audio=by('sample-audio'),play=by('test-play'),sound=by('test-sound');
-const root=by('breast-conference-atlas'),modes={breast:'section',duct:'situ',lymph:'route',her2:'complex'};
-const total=lecture[lecture.length-1].end;
-let running=false,pending=false,finished=false,current=null,timer=null,usingClock=false,elapsed=0,started=0;
-function seconds(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');}
-function position(){return Math.min(total,usingClock?elapsed+(running?(performance.now()-started)/1000:0):audio.currentTime);}
-function render(){
- const t=position(),part=lecture.filter(c=>c.start<=t).pop()||lecture[0];
- let line=0;while(line+1<part.times.length&&part.times[line+1]<=t)line++;
- by('clock').textContent=seconds(t)+' / '+seconds(total);
- if(running||t>0)by('sample-caption').textContent=part.lines[line];
- const hit=lecture.filter(c=>c.push<=t).pop();
- if(hit&&current!==hit.id){current=hit.id;by('hit-label').textContent=hit.name;by('sample-hit').hidden=false;}
- if(usingClock&&running&&t>=total)end();
-}
-function end(){running=false;finished=true;clearInterval(timer);play.textContent='↻ 重播测试讲稿';}
-play.onclick=async()=>{
- if(pending)return;
- if(running){elapsed=position();running=false;audio.pause();clearInterval(timer);play.textContent='▶ 继续讲稿';return;}
- if(finished){finished=false;elapsed=0;audio.currentTime=0;current=null;by('sample-hit').hidden=true;}
- pending=true;
- if(!usingClock){
-   audio.muted=!sound.checked;
-   try{await audio.play();}
-   catch(e){usingClock=true;sound.checked=false;sound.disabled=true;elapsed=audio.currentTime||0;}
- }
- pending=false;running=true;started=performance.now();play.textContent='Ⅱ 暂停讲稿';
- render();clearInterval(timer);timer=setInterval(render,100);
-};
-audio.addEventListener('ended',()=>{render();end();});
-audio.addEventListener('error',()=>{if(!usingClock){elapsed=audio.currentTime||0;started=performance.now();usingClock=true;sound.checked=false;sound.disabled=true;}});
-sound.onchange=()=>{audio.muted=!sound.checked;};
-by('open-hit').onclick=()=>{if(current)root.dispatchEvent(new CustomEvent('meeting:select-model',{detail:{id:current,mode:modes[current]}}));};
-window.addEventListener('pagehide',()=>{elapsed=position();running=false;clearInterval(timer);audio.pause();play.textContent=finished?'↻ 重播测试讲稿':'▶ 继续讲稿';});
-
-})();</script></body></html>
+</script>
+<script>(() => {
+  'use strict';
+  const lecture = [{"id":"breast","name":"乳腺解剖","eyebrow":"器官解剖","title":"从小叶追踪到乳头","lines":["各位同道好。先看这张乳腺切面图。","乳腺小叶和输乳导管，是我们今天要辨认的第一组结构。","请从图上粉色的小叶出发，沿着细管向乳头方向追踪。","打开右侧模型，切换到分离视图，导管的分支会看得更清楚。"],"trigger":1,"hint":"分离周围组织，沿一支导管追踪到乳头。","source":"NCI · 乳腺解剖","url":"https://www.cancer.gov/types/breast/what-is-breast-cancer","start":0.0,"times":[0.0,3.099,7.411,11.989],"push":4.7490000000000006,"end":17.356},{"id":"duct","name":"导管病变","eyebrow":"组织病理","title":"病变有没有越过基底膜？","lines":["现在把观察尺度缩小，来看导管的管壁。","导管原位癌的病变细胞局限在导管内。我们沿着基底膜看一圈。","再对照浸润性导管癌，注意紫红色细胞是否已经进入周围间质。","在侧栏里切换两种状态，可以保持相同的观察角度，找到这处边界变化。"],"trigger":1,"hint":"对照原位与浸润，沿基底膜寻找局部缺口。","source":"NCI · 乳腺癌类型","url":"https://www.cancer.gov/types/breast/breast-cancer-types","start":17.356,"times":[17.356,20.643,25.455,30.469],"push":21.843,"end":36.814},{"id":"lymph","name":"前哨引流","eyebrow":"淋巴通路","title":"哪一枚淋巴结最先接收引流？","lines":["接下来从病灶周围出发，看这一支淋巴液流向哪里。","前哨淋巴结，是这条引流路径上的第一站。请跟随图中的绿色管道。","实际情况中，前哨结可能有多枚。模型选择了其中一条示例路径。","可以点击播放示踪，看亮点如何抵达前哨结。是否存在转移，还需要病理检查。"],"trigger":1,"hint":"播放示踪，观察亮点抵达的第一枚淋巴结。","source":"NCI · 前哨淋巴结","url":"https://www.cancer.gov/about-cancer/diagnosis-staging/staging/sentinel-node-biopsy-fact-sheet","start":36.814,"times":[36.814,40.789,46.075,51.429],"push":42.439,"end":58.29},{"id":"her2","name":"HER2 结合","eyebrow":"分子结构","title":"抗体片段在哪里接触 HER2？","lines":["最后看分子尺度，把注意力放在屏幕上的两组彩色结构。","曲妥珠单抗的抗原结合片段，与人表皮生长因子受体二的胞外区形成复合物。","青绿色是受体，玫瑰色和金色分别代表抗体片段的重链和轻链。","打开结合界面，可以在这份晶体结构中查看近距原子对。今天的四个模型都可以留在侧栏里继续探索。"],"trigger":1,"hint":"放大结合界面，查看 Fab 与受体之间的近距原子对。","source":"RCSB PDB · 1N8Z","url":"https://www.rcsb.org/structure/1N8Z","start":58.29,"times":[58.29,62.685,68.98,74.139],"push":64.33500000000001,"end":82.455}];
+  const topics = {
+    breast: {label:'乳腺解剖',slide:'从小叶到乳头',model:'乳腺小叶与导管树',mode:'section',docs:['anatomy'],words:['乳腺解剖','小叶','输乳导管','乳头','腺叶','脂肪','剖面','解剖','结构分层'],info:'乳腺小叶与分支导管相连。沿导管朝乳头方向追踪，可以看清两者的空间关系。',observe:'打开组织剖面，再选「分离腺体与导管」。从粉色小叶出发，沿导管向乳头追踪。'},
+    duct: {label:'导管原位与浸润',slide:'病变越过导管边界了吗？',model:'导管原位癌与浸润对照',mode:'situ',docs:['dcis'],words:['dcis','导管原位癌','基底膜','原位','浸润','导管病变','间质','管壁','病变细胞'],info:'比较原位与浸润，先找导管边界。原位病变的异常细胞仍局限于导管内；对照模型显示细胞进入周围间质的位置。',observe:'先在「导管原位癌」中定位基底膜，再切到「浸润性导管癌」，观察保留的管壁上细胞穿出的部位。'},
+    lymph: {label:'前哨淋巴结',slide:'哪一枚是前哨淋巴结？',model:'前哨淋巴引流路径',mode:'route',docs:['b32','sentinel'],words:['前哨','淋巴','引流','腋窝','示踪','b-32','b32','slnb'],info:'前哨淋巴结最先接收来自病灶区域的淋巴引流，可能有一枚或多枚。可以沿模型中的绿色管道找到示例路径的第一站。',observe:'在「引流全貌」中点「播放引流示踪」，跟随亮点到第一枚淋巴结，再切到「观察前哨结」看局部结构。'},
+    her2: {label:'HER2 抗体结合',slide:'抗体在哪里结合 HER2？',model:'HER2 与曲妥珠单抗 Fab',mode:'complex',docs:['cho','structure'],words:['her2','her-2','曲妥珠','fab','抗体','1n8z','胞外区','结合界面','受体','赫赛汀','人表皮生长因子受体二'],info:'结构 1N8Z 记录了人 HER2 胞外区与曲妥珠单抗 Fab 的复合物。切到结合界面，可以查看受体和抗体片段接触的位置。',observe:'先看青绿色的 HER2 与玫瑰色、金色的 Fab，再打开「结合界面」，使用近距原子对选择器观察接触区。'}
+  };
+  const docs = {
+    anatomy:{topic:'breast',kind:'解剖资料',short:'乳腺的腺叶、小叶与导管',citation:'美国国家癌症研究所 · SEER Training',title:'Anatomy of the Female Breast',url:'https://training.seer.cancer.gov/breast/anatomy.html',note:'这份解剖资料介绍乳腺腺叶、小叶和导管的组织关系。模型采用剖面与分离视图，方便沿着这些结构观察。',look:'对照阅读时，先找小叶，再看分支导管如何朝乳头汇集。'},
+    dcis:{topic:'duct',kind:'知识条目',short:'导管原位癌的组织边界',citation:'美国国家癌症研究所 · NCI',title:'Ductal Carcinoma In Situ (DCIS)',url:'https://www.cancer.gov/types/breast/breast-cancer-types/dcis',note:'NCI 将 DCIS 描述为乳腺导管内的异常细胞尚未扩展到周围乳腺组织。该定义能帮助解释主讲人强调的导管边界。',look:'在模型里辨认导管内腔和周围间质，再切换状态比较细胞团的位置。'},
+    b32:{topic:'lymph',kind:'研究文献',short:'NSABP B-32 前哨结随机试验',citation:'Krag 等 · Lancet Oncology · 2010',title:'Sentinel-lymph-node resection compared with conventional axillary-lymph-node dissection in clinically node-negative patients with breast cancer: overall survival findings from the NSABP B-32 randomised phase 3 trial',url:'https://pubmed.ncbi.nlm.nih.gov/20863759/',note:'这项随机试验纳入临床淋巴结阴性的乳腺癌患者。这篇报告重点比较前哨结病理阴性患者在两种腋窝处理策略下的总生存等结局。',look:'论文讨论的是特定研究人群的临床结局。模型配合讲解前哨结的解剖定位，具体转移状态依赖病理检查。'},
+    sentinel:{topic:'lymph',kind:'知识条目',short:'如何理解前哨淋巴结',citation:'美国国家癌症研究所 · NCI',title:'Sentinel Lymph Node Biopsy',url:'https://www.cancer.gov/about-cancer/diagnosis-staging/staging/sentinel-node-biopsy-fact-sheet',note:'NCI 解释了前哨淋巴结的含义、示踪定位及活检的作用。前哨结可以有多枚，切取后的病理检查用于判断是否存在癌细胞。',look:'绿色淋巴管展示一条引流示例；前哨结的数量和引流方向可因个体而异。'},
+    cho:{topic:'her2',kind:'研究文献',short:'HER2 与曲妥珠单抗的结合结构',citation:'Cho 等 · Nature · 2003',title:'Structure of the extracellular region of HER2 alone and in complex with the Herceptin Fab',url:'https://pubmed.ncbi.nlm.nih.gov/12610629/',note:'作者解析了 HER2 胞外区相关晶体结构，包括人 HER2 与 Herceptin Fab 的复合物。复合物结构将抗体结合区域定位到靠近膜的胞外部分。',look:'论文中的结构结果可以和模型「结合界面」视图对照。Fab 表示抗体的抗原结合片段。'},
+    structure:{topic:'her2',kind:'结构记录',short:'1N8Z 晶体结构记录',citation:'RCSB Protein Data Bank · 1N8Z',title:'Crystal structure of extracellular domain of human HER2 complexed with Herceptin Fab',url:'https://www.rcsb.org/structure/1N8Z',note:'1N8Z 是人 HER2 胞外区与曲妥珠单抗 Fab 复合物的实验结构记录。模型使用该结构展示受体、抗体重链和轻链。',look:'可在原始记录中查看实验方法和链信息，再回到模型比较受体与 Fab 的位置。'}
+  };
+  const $=id=>document.getElementById(id);
+  const root=$('breast-conference-atlas'), thread=$('thread'), scroller=$('reader-scroll');
+  const input=$('question'), audio=$('demo-audio'), book=$('library'), detail=$('doc');
+  const ids=lecture.map(l=>l.id);
+  const art=Object.fromEntries(ids.map(id=>[id,root.querySelector('[data-chapter="'+id+'"] img').src]));
+  const total=lecture[lecture.length-1].end;
+  let elapsed=lecture.find(c=>c.id==='lymph').push+.02;
+  let started=0, playing=false, sound=false, timer=null, lastLine='', lastCue='', context='lymph';
+  let unread=0,route='',chatScroll=0, resumeFocus=null, audioRun=0;
+  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
+  const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  const now=()=>Math.min(total,elapsed+(playing?(performance.now()-started)/1000:0));
+  function identify(str){
+    const lower=str.toLowerCase();
+    const ranked=ids.map(id=>[id,topics[id].words.reduce((score,w)=>score+(lower.includes(w)?w.length:0),0)]).sort((a,b)=>b[1]-a[1]);
+    return ranked[0][1]?ranked[0][0]:null;
+  }
+  function actionCard(kind,key){
+    const model=kind==='model', d=model?topics[key]:docs[key],button=el('button','resource '+(model?'model-card':'doc-card'));
+    button.type='button';button.dataset.open=kind+'/'+key;
+    if(model){const im=el('img','thumb');im.alt='';im.src=art[key];button.append(im);}
+    else{const mark=el('span','doc-mark',d.kind==='研究文献'?'文':'阅');mark.ariaHidden='true';button.append(mark);}
+    const text=el('span','content');text.append(el('small','',model?'互动模型 · 3D':d.kind+' · '+d.citation),el('strong','',model?d.model:d.short));
+    if(model)text.append(el('span','model-action','打开模型 ↗'));
+    button.append(text,el('span','chev',model?'':'›'));return button;
+  }
+  function nearEnd(){return thread.scrollHeight-thread.clientHeight-thread.scrollTop<65;}
+  function notify(){
+    unread++;
+    $('unread').hidden=!route;$('unread').textContent=unread+' 条新消息';
+    $('latest').hidden=!!route;
+  }
+  function addTurn(node,force=false){
+    const follow=force||nearEnd();thread.append(node);
+    if(!route&&follow)thread.scrollTop=thread.scrollHeight;
+    else if(!node.classList.contains('speaker-turn'))notify();
+  }
+  function role(){const r=el('div','role-name');r.append(el('span','mini-mark','∿'),el('span','','会议助手'));return r;}
+  function agentReply(text,cards=[],force=false){
+    const box=el('article','turn agent-turn');
+    box.append(role(),el('p','answer',text));
+    for(const [kind,key] of cards)box.append(actionCard(kind,key));
+    addTurn(box,force);
+  }
+  function saySpeaker(text,time){
+    const box=el('div','turn speaker-turn'),quote=el('p','utterance');quote.append(el('b','','模拟主讲 · '+clock(time)),document.createTextNode(text));
+    box.append(quote);addTurn(box);
+  }
+  function retrieve(request,topic,hint){
+    const item=topics[topic],match=identify(request);
+    const normal=request.replace(/[\s，。？！、,.?!]/g,'');
+    const followUp=normal.length>0&&normal.replace(/为什么|找一下|有没有|查一下|知识库|知识点|能不能|这方面|一下|主题|了解|什么|介绍|依据|关于|出处|刚才|参考|可以|哪些|多少|如何|对应|帮我|引文|当前|怎么|我想|打开|支持|文献|来源|查看|模型|演示|相关|看看|研究|结构|给我|解释|讲解|论文|资料|这个|这段|这项|再|几|吗|呢|它|想|找|是|有|条|枚|查|用|的|看|篇|能|讲|该|请|读|还|都/g,'')==='';
+    if(hint==='question'&&/用药|处方|剂量|我该|该不该|我的病|治疗方案/.test(request))return {text:'这份演示知识库用于会议教学，只展示结构和资料来源。可查看与当前主题相关的资料。',cards:item.docs.map(key=>['source',key])};
+    if(hint==='question'&&!match&&!followUp)return {text:'示例知识库涵盖乳腺解剖、导管病变、前哨淋巴结和 HER2。你可以问「前哨结有几枚？」或「HER2 有哪些文献？」。',cards:[]};
+    if(hint==='question'&&/文献|研究|依据|来源|资料|论文|出处|指南|条目/.test(request)){
+      const first=docs[item.docs[0]];
+      return {text:first.note,cards:item.docs.map(key=>['source',key])};
+    }
+    if(hint==='question'&&/模型|观察|怎么转|演示/.test(request))return {text:item.observe,cards:[['model',topic]]};
+    return {text:item.info,cards:[['source',hint==='question'&&topic==='lymph'?'sentinel':item.docs[0]],['model',topic]]};
+  }
+  function searchAndReply(request,hint,defaultTopic){
+    const topic=identify(request)||defaultTopic;context=topic;
+    const reply=retrieve(request,topic,hint);
+    const pending=el('div','searching','正在检索示例知识库…');
+    const follow=!route&&nearEnd();thread.append(pending);if(follow)thread.scrollTop=thread.scrollHeight;
+    window.setTimeout(()=>{const follow=!route&&nearEnd();pending.remove();agentReply(reply.text,reply.cards,follow);},360);
+  }
+  function sceneAt(t){let idx=0;while(idx+1<lecture.length&&lecture[idx+1].start<=t)idx++;return lecture[idx];}
+  function draw(force=false){
+    const t=now(),scene=sceneAt(t),data=topics[scene.id];let li=0;
+    while(li+1<scene.times.length&&scene.times[li+1]<=t)li++;
+    $('timecode').textContent=clock(t)+' / '+clock(total);$('play-progress').style.width=(100*t/total)+'%';
+    if(lastLine!==scene.id+li||force){
+      lastLine=scene.id+li;$('segment').value=scene.id;
+      $('slide-title').textContent=data.slide;$('slide-area').textContent=scene.eyebrow;
+      $('slide-note').textContent=data.info;$('slide-image').src=art[scene.id];$('slide-image').alt=data.model+'教学图';
+      $('slide-figure').textContent=data.model;$('slide-line').textContent=scene.lines[li];$('live-line').textContent=scene.lines[li];
+    }
+    if(t>=scene.push&&lastCue!==scene.id){
+      lastCue=scene.id;const quote=scene.lines[scene.trigger];
+      saySpeaker(quote,scene.push);searchAndReply(quote,'lecture',scene.id);
+    }
+    if(playing&&t>=total)stop();
+  }
+  let clipPromise=null;
+  function loadSeekableClip(){
+    if(location.protocol==='file:')return Promise.resolve();
+    if(!clipPromise){
+      clipPromise=fetch('./sample.m4a').then(response=>{
+        if(!response.ok)throw Error('Audio unavailable');return response.blob();
+      }).then(blob=>{audio.src=URL.createObjectURL(blob);}).catch(error=>{clipPromise=null;throw error;});
+    }
+    return clipPromise;
+  }
+  async function audioSync(){
+    const run=++audioRun;audio.pause();
+    if(!playing||!sound)return;
+    const active=()=>run===audioRun&&playing&&sound;
+    try{
+      await loadSeekableClip();if(!active())return;
+      audio.muted=true;
+      const align=()=>{if(active()&&audio.readyState>=1)audio.currentTime=Math.min(now(),audio.duration||total);};
+      if(audio.readyState>=1)align();else audio.addEventListener('loadedmetadata',align,{once:true});
+      await audio.play();if(active()){align();audio.muted=false;}
+    }catch(error){
+      if(!active())return;sound=false;updateSound();agentReply('本次音频未能播放，模拟讲稿和资料推送仍会继续。');
+    }
+  }
+  function updateSound(){$('sound').textContent=sound?'有声':'静音';$('sound').setAttribute('aria-pressed',String(sound));$('sound').title=sound?'关闭讲稿声音':'打开讲稿声音';}
+  function stop(){$('live-line').hidden=true;elapsed=now();playing=false;clearInterval(timer);timer=null;audioSync();$('transport').textContent=elapsed>=total?'↻ 重播':'▶ 播放';}
+  function play(){
+    if(playing){stop();return;}
+    if(elapsed>=total){elapsed=0;lastCue='';}
+    started=performance.now();playing=true;$('live-line').hidden=false;$('transport').textContent='Ⅱ 暂停';audioSync();draw(true);timer=setInterval(draw,180);
+  }
+  function pickTopic(id){const s=lecture.find(l=>l.id===id);if(!s)return;lastCue='';elapsed=s.push+.02;started=performance.now();audioSync();draw(true);}
+  function renderDoc(id){
+    const d=docs[id];detail.replaceChildren();
+    detail.append(el('div','kicker',d.kind+' · '+topics[d.topic].label),el('h2','',d.short),el('p','citation',d.citation),el('h3','','资料摘要'),el('p','',d.note),el('h3','','对照模型阅读'),el('p','',d.look),el('h3','','原始来源'),el('p','citation',d.title));
+    const link=el('a','','打开原始来源 ↗');link.href=d.url;link.target='_blank';link.rel='noopener noreferrer';detail.append(link,actionCard('model',d.topic));
+  }
+  function renderLibrary(){
+    book.replaceChildren(el('h2','','会议资料库'));
+    for(const id of ids){book.append(el('h3','',topics[id].label));for(const key of topics[id].docs)book.append(actionCard('source',key));book.append(actionCard('model',id));}
+  }
+  function show(next){
+    const [type,key]=next.split('/');
+    if(next&&!(type==='model'&&ids.includes(key))&&!(type==='source'&&Object.prototype.hasOwnProperty.call(docs,key))&&next!=='library')next='';
+    if(!route&&next){chatScroll=thread.scrollTop;resumeFocus=document.activeElement;}
+    route=next;const active=Boolean(next);$('chat-view').hidden=active;$('reader').hidden=!active;
+    $('atlas-wrap').hidden=!active||type!=='model';detail.hidden=!active||type!=='source';book.hidden=next!=='library';
+    if(active){
+      $('reader-label').textContent=type==='model'?'三维模型':type==='source'?'知识库资料':'全部资料';
+      if(type==='model')root.dispatchEvent(new CustomEvent('meeting:select-model',{detail:{id:key,mode:topics[key].mode}}));
+      if(type==='source')renderDoc(key);if(type==='library')renderLibrary();
+      scroller.scrollTop=0;$('go-back').focus({preventScroll:true});
+    }else{
+      thread.scrollTop=chatScroll;if(resumeFocus&&resumeFocus.isConnected)resumeFocus.focus({preventScroll:true});
+      $('latest').hidden=!unread||nearEnd();if(nearEnd())markRead();
+    }
+  }
+  function markRead(){unread=0;$('unread').hidden=true;$('latest').hidden=true;}
+  function navigate(next){if(next===route)return;history.pushState(null,'','#'+next);show(next);}
+  function ask(text){
+    const cleaned=text.trim().slice(0,240);if(!cleaned)return;
+    const box=el('div','turn doctor');box.append(el('p','',cleaned));addTurn(box,true);
+    input.value='';$('ask').querySelector('button').disabled=true;markRead();searchAndReply(cleaned,'question',context);
+  }
+  for(const id of ids){const opt=el('option','',topics[id].label);opt.value=id;$('segment').append(opt);}
+  $('segment').onchange=e=>pickTopic(e.target.value);$('transport').onclick=play;
+  $('sound').onclick=()=>{sound=!sound;updateSound();audioSync();};
+  $('library-open').onclick=()=>navigate('library');
+  $('go-back').onclick=()=>navigate('');
+  $('latest').onclick=()=>{thread.scrollTop=thread.scrollHeight;markRead();};
+  thread.addEventListener('scroll',()=>{if(!route&&nearEnd())markRead();});
+  document.querySelector('.assistant-panel').addEventListener('click',e=>{const card=e.target.closest('[data-open]');if(card)navigate(card.dataset.open);});
+  input.oninput=()=>{$('ask').querySelector('button').disabled=!input.value.trim();};
+  $('ask').onsubmit=e=>{e.preventDefault();ask(input.value);};
+  $('ask-source').onclick=()=>ask('刚才这个主题有哪些资料来源？');$('ask-model').onclick=()=>ask('这个模型怎么看？');
+  window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+  window.addEventListener('pagehide',()=>{if(playing)stop();});
+  updateSound();draw(true);if(location.hash.length>1)show(location.hash.slice(1));
+})();
+</script>
+</body></html>
