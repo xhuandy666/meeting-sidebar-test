@@ -149,7 +149,41 @@ html,body{background:#faf9f5!important;margin:0!important;padding:0!important}
 .note-editor label{display:block;margin:7px 0;color:var(--muted)}.note-editor textarea{display:block;width:100%;resize:vertical;border:1px solid #b8ccbf;border-radius:5px;font:14px/1.5 var(--sans);padding:7px;color:var(--ink)}
 .playback-top #timecode{margin-left:auto}#end-demo{background:transparent;color:var(--green);padding:2px 0 2px 7px;border-left:1px solid #bccdc1;border-radius:0}
 @media(min-width:840px){#learning{padding:22px 18px}.learning-title h2{font-size:28px}}
+#speaker-open{margin-left:auto;border:0;background:transparent;color:var(--green);font:600 12px var(--sans);cursor:pointer;white-space:nowrap;padding:6px}
+#speaker-view{padding:0;width:min(100%,540px);height:min(100%,920px);max-width:100%;max-height:100%;box-sizing:border-box;border:1px solid #cad7d0;border-radius:14px;color:#223d32;background:#fafbf7;font-family:var(--sans);overflow:hidden}
+#speaker-view[open]{display:flex;flex-direction:column}#speaker-view::backdrop{background:#20382f70}
+#speaker-view button,#speaker-view select{font:600 13px/1.45 var(--sans);border:1px solid #b8cfc1;border-radius:7px;background:#fff;color:#285a44;cursor:pointer;padding:6px 9px}
+#speaker-view button:disabled{opacity:.5;cursor:default}#speaker-view h1,#speaker-view h2{font-family:var(--serif);margin:0;color:#203f32}#speaker-view h1{font-size:25px}#speaker-view h2{font-size:19px}
+.sp-top,.sp-script header,.sp-outline-head{display:flex;align-items:center;justify-content:space-between;gap:9px}.sp-top{padding:14px 16px;background:#eaf1e9;border-bottom:1px solid #c7d8cb;flex:none}.sp-top small,.sp-script small{color:#5c7163;font-size:12px}
+.sp-body{overflow:auto;min-height:0;padding:14px 16px 24px}.sp-body>section,.sp-qa{margin-bottom:17px}.sp-source{padding:12px;background:#eef3ed;border-radius:10px}.sp-source label{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+#speaker-view p,#sp-editor label{font-size:12px;line-height:1.6;color:#51665a;margin:7px 0}
+#speaker-view textarea{display:block;width:100%;box-sizing:border-box;font:14px/1.5 var(--sans);border:1px solid #abc4b4;border-radius:6px;padding:7px;margin:6px 0;resize:vertical}
+#sp-lines{margin-top:7px;padding:6px 11px;border-left:3px solid #90b19b;background:#fff;max-height:134px;min-height:44px;overflow:auto}
+#sp-lines p{margin:4px 0;color:#344d3d;font-size:14px}#sp-lines time{font-size:11px;color:#65776b;margin-right:6px}
+#speaker-view .sp-key span{color:#b47d77}.sp-key b{color:#397451}#sp-points{padding:0;margin:6px 0;list-style:none}#sp-points li{padding:7px 0;border-bottom:1px solid #d9e2d8}.sp-row{display:flex;align-items:center;gap:8px}
+#speaker-view .sp-dot{background:none;border:0;min-width:34px;min-height:34px;padding:5px;color:#b47d77;font-size:17px}#speaker-view .sp-dot[aria-pressed=true]{color:#32724c}
+#speaker-view .sp-label{border:0;text-align:left;background:none;color:#274034;font-weight:500;font-size:15px;padding:3px}
+.sp-qa{border-top:1px solid #cad7ce;padding-top:13px}.sp-qa summary{cursor:pointer;font-weight:600}.sp-qa article{margin:8px 0}.sp-qa article button{margin-left:4px}
+#speaker-view [hidden]{display:none!important}
+@media(max-width:560px){#speaker-view{width:100%;height:100%;border-radius:0;margin:0}}
 </style></head><body>
+<dialog id="speaker-view" aria-labelledby="speaker-title">
+  <header class="sp-top"><div><small>乳腺癌专题研讨会</small><h1 id="speaker-title">讲者提纲</h1></div><button id="speaker-close" type="button">返回医生端</button></header>
+  <div class="sp-body">
+    <section class="sp-source" aria-label="发言来源">
+      <label>发言来源 <select id="sp-mode"><option value="manual">手动导入主讲原话</option><option value="demo">模拟讲稿回放</option></select></label>
+      <div id="sp-manual"><p>腾讯实时推送未接入。可从会议逐字稿复制主讲原话，仅在本页处理。</p><form id="sp-import"><textarea id="sp-text" rows="2" maxlength="16000" aria-label="主讲原话" placeholder="粘贴一段主讲原话，可分行"></textarea><button type="submit" disabled>加入逐字稿</button></form></div>
+      <div id="sp-demo" hidden><p>按本场示例讲稿的时间顺序演示。</p><button id="sp-play" type="button">开始回放</button> <button id="sp-step" type="button">下一句</button></div>
+    </section>
+    <section class="sp-script"><header><h2>逐字稿</h2><small id="sp-origin"></small></header><div id="sp-lines" tabindex="0" aria-label="逐字稿原文"></div></section>
+    <section><header class="sp-outline-head"><h2>我的讲点</h2><button id="sp-edit" type="button" aria-expanded="false">编辑提纲</button></header>
+      <p class="sp-key"><span>●</span> 未标记　 <b>✓</b> 已提及　 ·　点圆点可切换</p>
+      <div id="sp-editor" hidden><label for="sp-edit-lines">每行一个讲点，可改名、删除、调序或新增。</label><textarea id="sp-edit-lines" rows="6" maxlength="4000"></textarea><button id="sp-save" type="button">保存提纲</button> <button id="sp-cancel" type="button">取消</button></div>
+      <ol id="sp-points"></ol>
+    </section>
+    <details class="sp-qa"><summary>会末匿名 Q&amp;A</summary><p>展示本页示例与本标签页内医生自愿提交的问题。</p><div id="sp-questions"></div></details>
+  </div>
+</dialog>
 <div class="meeting-app">
   <section class="talk-preview" aria-label="模拟主讲幻灯片">
     <header class="talk-top"><span class="conference-mark">乳腺癌专题研讨会</span><span>讲稿预览</span></header>
@@ -157,7 +191,7 @@ html,body{background:#faf9f5!important;margin:0!important;padding:0!important}
     <div class="slide-bottom"><span>模拟主讲</span><p id="slide-line"></p></div>
   </section>
   <main class="assistant-panel" aria-label="乳腺癌会议助手">
-    <header class="agent-head"><div class="agent-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><h1>会议助手</h1><p>乳腺癌专题 · 本地演示</p></div><nav class="agent-tools" aria-label="会议工具"><button id="library-open" type="button" class="text-button">资料库</button><button id="qa-open" type="button" class="qa-shortcut" data-open="qa">Q&amp;A <span id="qa-count">0</span></button></nav></header>
+    <header class="agent-head"><div class="agent-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><h1>会议助手</h1><p>乳腺癌专题 · 本地演示</p></div><button id="speaker-open" type="button">讲者提纲</button><nav class="agent-tools" aria-label="会议工具"><button id="library-open" type="button" class="text-button">资料库</button><button id="qa-open" type="button" class="qa-shortcut" data-open="qa">Q&amp;A <span id="qa-count">0</span></button></nav></header>
     <ol class="journey" aria-label="个人学习进度"><li>会前自测</li><li>会中研讨</li><li>会后复习</li></ol>
     <section id="learning" hidden aria-label="我的学习记录"></section>
     <div id="chat-view" hidden>
@@ -1603,7 +1637,141 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
   window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
   window.addEventListener('pagehide',()=>{if(playing)stop();if(learn.phase==='live'){learn.position=now();saveLearn();}});
   let lastScene='';
+  function setupSpeaker() {
+    const pane = $('speaker-view');
+    const outlineRules = new Map([
+      ['从小叶沿导管追踪到乳头', /小叶.{0,28}(?:细管|导管).{0,14}乳头/],
+      ['原位病变局限在导管内', /(?:原位癌|原位病变).{0,16}(?:局限|局限于|局限在|位于|仍在).{0,6}导管内/],
+      ['比较管壁与周围间质', /(?:浸润|细胞).{0,30}进入.{0,6}(?:周围)?间质/],
+      ['前哨结是引流的第一站', /前哨.{0,18}(?:引流|淋巴).{0,15}(?:第一站|最先)/],
+      ['前哨结可能有多枚', /(?:前哨.{0,10}(?:可能有多枚|可有多枚|可以有好几[枚个]|不一定只有一[枚个])|第一站不一定只有一[个枚]|有时能找到两枚)/],
+      ['HER2 胞外区与抗体片段', /(?:抗原结合片段|Fab|曲妥珠单抗).{0,38}(?:胞外区|胞外结构域)/i]
+    ]);
+    let labels = [...outlineRules.keys()];
+    const playback = lecture.flatMap(section => section.lines.map((text,index) => ({text,time:section.times[index]})));
+    function emptySession(){return {lines:[],marks:new Map(),quotes:new Map()};}
+    const sessions = {manual:emptySession(), demo:emptySession()};
+    let mode = 'manual', cursor = 0, ticker = null, expanded = '';
+    const current = () => sessions[mode];
+    const normalize = s => s.replace(/[\s，,、。；;：:“”「」]/g,'').toLowerCase();
+    function evidence(label, text) {
+      const rule = outlineRules.get(label);
+      if (!rule && normalize(label).length < 2) return false;
+      const sentences = text.match(/[^。！？!?；;\n]+[。！？!?；;]?/g) || [];
+      return sentences.some(part => {
+        if (/[？?]|(?:吗|么)[。！!\s]*$/.test(part)) return false;
+        if (label==='比较管壁与周围间质' && /对照浸润性导管癌.{0,18}注意.{0,20}进入周围间质/.test(part)) return true;
+        if (/是否|是不是|有人问|有医生问|不能说|并非|不是|并不|并没有|没有进入|未进入|不可能|不一定有多枚|不代表/.test(part)) return false;
+        return rule ? rule.test(part) : normalize(part).includes(normalize(label));
+      });
+    }
+    function indexLine(session,entry){
+      for(const label of labels){
+        if(!session.quotes.has(label) && evidence(label,entry.text)) session.quotes.set(label,entry);
+      }
+    }
+    function paintPoints(){
+      const session=current();
+      $('sp-points').replaceChildren(...labels.map(label=>{
+        const row=el('li'),top=el('div','sp-row'),quote=session.quotes.get(label);
+        const marked=session.marks.has(label)?session.marks.get(label):!!quote;
+        const dot=button(marked?'✓':'●',()=>{
+          session.marks.set(label,!marked);paintPoints();
+        },'sp-dot');
+        dot.setAttribute('aria-pressed',String(marked));
+        dot.setAttribute('aria-label',label+'，'+(marked?'已提及':'未标记'));
+        const name=button(label,()=>{expanded=expanded===label?'':label;paintPoints();},'sp-label');
+        name.setAttribute('aria-expanded',String(expanded===label));
+        top.append(dot,name);row.append(top);
+        if(expanded===label){
+          let note=quote?'原话 · '+quote.text:'尚无匹配原话，可手动标记。';
+          if(session.marks.has(label))note='已手动'+(marked?'标记。':'取消标记。')+' '+note;
+          row.append(el('p','',note));
+        }
+        return row;
+      }));
+    }
+    function appendLine(text,time){
+      const entry={text,time};current().lines.push(entry);indexLine(current(),entry);
+      drawLines();paintPoints();
+    }
+    function drawLines(){
+      const box=$('sp-lines'), lines=current().lines, stick=box.scrollHeight-box.clientHeight-box.scrollTop<12, before=box.scrollTop;
+      box.replaceChildren(...lines.map(entry=>{
+        const p=el('p');if(typeof entry.time==='number')p.append(el('time','',clock(entry.time)));
+        p.append(document.createTextNode(entry.text));return p;
+      }));
+      if(!lines.length) box.append(el('p','',mode==='manual'?'等待导入主讲原话。':'点击「下一句」或开始回放。'));
+      box.scrollTop=stick?box.scrollHeight:before;
+    }
+    function updateTransport(){
+      $('sp-play').textContent=ticker!==null?'暂停回放':cursor===playback.length?'重新回放':'开始回放';
+      $('sp-step').disabled=cursor>=playback.length;
+    }
+    function pause(){clearTimeout(ticker);ticker=null;updateTransport();}
+    function step(){
+      if(cursor>=playback.length)return;
+      const next=playback[cursor++];appendLine(next.text,next.time);updateTransport();
+    }
+    function autoplay(){
+      step();
+      if(cursor===playback.length){pause();return;}
+      const wait=(playback[cursor].time-playback[cursor-1].time)*1000;
+      ticker=setTimeout(autoplay,wait);updateTransport();
+    }
+    function chooseSource(){
+      pause();mode=$('sp-mode').value;expanded='';
+      $('sp-manual').hidden=mode!=='manual';$('sp-demo').hidden=mode!=='demo';
+      $('sp-origin').textContent=mode==='manual'?'手动导入 · 本页':'模拟回放 · 示例';
+      drawLines();paintPoints();
+    }
+    function paintQA(){
+      const box=$('sp-questions');box.replaceChildren();
+      for(const q of questions.filter(item=>item.example||item.shared)){
+        const row=el('article'),desc=el('p','',(q.example?'示例 · ':'匿名 · ')+q.text);
+        const mark=button(q.answered?'已口头回应':'标为已回应',()=>{q.answered=!q.answered;updateQuestions();paintQA();});
+        row.append(desc,mark);box.append(row);
+      }
+      if(!box.children.length)box.append(el('p','','本页还没有提交给讲者的问题。'));
+    }
+    function open(){
+      if(playing)stop();chooseSource();paintQA();if(!pane.open)pane.showModal();
+    }
+    $('speaker-open').onclick=open;
+    $('speaker-close').onclick=()=>pane.close();pane.onclose=pause;
+    $('sp-mode').onchange=chooseSource;
+    $('sp-step').onclick=()=>{pause();step();};
+    $('sp-play').onclick=()=>{
+      if(ticker!==null){pause();return;}
+      if(cursor===playback.length){sessions.demo=emptySession();cursor=0;}
+      autoplay();
+    };
+    $('sp-text').oninput=()=>{$('sp-import').querySelector('button').disabled=!$('sp-text').value.trim();};
+    $('sp-import').onsubmit=e=>{
+      e.preventDefault();const lines=$('sp-text').value.trim().split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+      if(!lines.length)return;
+      for(const text of lines){const entry={text};current().lines.push(entry);indexLine(current(),entry);}
+      drawLines();paintPoints();$('sp-text').value='';$('sp-text').oninput();
+    };
+    function editor(show){
+      $('sp-editor').hidden=!show;$('sp-edit').setAttribute('aria-expanded',String(show));
+      if(show){$('sp-edit-lines').value=labels.join('\n');$('sp-edit-lines').focus();}
+    }
+    $('sp-edit').onclick=()=>editor($('sp-editor').hidden);$('sp-cancel').onclick=()=>editor(false);
+    $('sp-save').onclick=()=>{
+      labels=[...new Set($('sp-edit-lines').value.split('\n').map(s=>s.trim()).filter(Boolean))];
+      for(const session of Object.values(sessions)){
+        session.quotes.clear();
+        for(const key of session.marks.keys())if(!labels.includes(key))session.marks.delete(key);
+        for(const e of session.lines)indexLine(session,e);
+      }
+      expanded='';editor(false);paintPoints();
+    };
+    window.addEventListener('pagehide',pause);
+    if(new URLSearchParams(location.search).get('view')==='speaker')open();
+  }
   initDoctor();
+  setupSpeaker();
 })();
 </script>
 </body></html>
