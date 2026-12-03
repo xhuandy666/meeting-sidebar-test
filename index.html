@@ -94,7 +94,13 @@ html,body{background:#faf9f5!important;margin:0!important;padding:0!important}
 .qa-shortcut,.qa-switch,.resolve,.qa-link {font:600 13px/1.45 var(--sans);cursor:pointer}
 .qa-shortcut {display:inline-flex;align-items:center;gap:5px;padding:6px 8px;color:var(--green);background:#f0f6ef;border:1px solid #cadbcf;border-radius:8px}
 #qa-count {font-variant-numeric:tabular-nums}
-#ask-treatment {color:#174e41;border-color:#b9d0c2;background:#eff7f0}
+.compose {position:relative}
+.prompts #ask-prompts {color:white;background:#245b4c;border-color:#245b4c;font-weight:650}
+#prompt-sheet {position:absolute;left:10px;right:10px;bottom:100%;z-index:4;max-height:49vh;overflow:auto;margin-bottom:3px;padding:10px;background:#fff;border:1px solid #bccfc2;border-radius:11px;box-shadow:0 5px 24px #1b3c3028}
+#prompt-sheet header {display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;padding:1px 3px 5px}
+#prompt-sheet button {width:100%;display:block;text-align:left;background:transparent;padding:8px 4px;border:0;border-top:1px solid var(--line);color:var(--ink);font-size:14px;line-height:1.5}
+#prompt-sheet button:is(:hover,:focus-visible) {background:#eff6ef}
+@media(max-height:540px){.compose .prompts{display:flex}.compose .prompts button:not(#ask-prompts){display:none}#prompt-sheet{max-height:41vh}}
 #ask-note {margin:5px 2px 0;font-size:11px;line-height:1.5;color:var(--muted)}
 .answer-context {margin:2px 0 5px;color:#587468;font-size:12px}
 .answer-refs {display:flex;align-items:flex-start;flex-direction:column;gap:3px;margin:8px 0}
@@ -162,7 +168,8 @@ html,body{background:#faf9f5!important;margin:0!important;padding:0!important}
       </section>
       <section id="thread" role="log" aria-label="助手对话" aria-live="polite" aria-relevant="additions"></section>
       <button id="latest" type="button" hidden>查看新消息 ↓</button>
-      <div class="compose"><div class="prompts"><button type="button" id="ask-treatment">这类患者能用药么？</button><button type="button" id="ask-source">看相关文献</button><button type="button" id="ask-model">模型怎么看？</button></div>
+      <div class="compose"><div class="prompts"><button type="button" id="ask-prompts" aria-expanded="false" aria-controls="prompt-sheet">问问题</button><button type="button" id="ask-source">看相关文献</button><button type="button" id="ask-model">模型怎么看？</button></div>
+        <section id="prompt-sheet" aria-labelledby="prompt-topic" hidden><header><strong id="prompt-topic" aria-live="polite"></strong><span>点选后私下提问</span></header><div id="prompt-options"></div></section>
         <form id="ask"><input id="question" aria-label="向会议助手提问" aria-describedby="ask-note" placeholder="私下问助手…" maxlength="240" autocomplete="off"><button type="submit" aria-label="发送问题" disabled>↑</button></form><p id="ask-note">私聊仅自己可见，可自行选择匿名提交问题。</p></div>
     </div>
     <section id="reader" hidden aria-label="资料阅读器"><div class="reader-nav"><button type="button" id="go-back">‹ 返回对话</button><span id="reader-label"></span><span id="unread" hidden></span></div>
@@ -1125,7 +1132,7 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
     box.append(role());
     if(q)box.append(el('div','answer-context','私聊 · 助手初步回应　|　'+topics[q.topic].label));
     box.append(el('p','answer',text));
-    if(q&&refs.length){
+    if(q&&(refs.length||promptIndex.has(promptKey(q.text)))){
       const excerpt=el('details','qa-context');
       excerpt.append(el('summary','','提问时的发言 · '+clock(q.time)),el('blockquote','',lineFor(q)));
       box.append(excerpt);
@@ -1154,7 +1161,63 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
     const box=el('div','turn speaker-turn'),quote=el('p','utterance');quote.append(el('b','','模拟主讲 · '+clock(time)),document.createTextNode(text));
     box.append(quote);addTurn(box);
   }
+  const suggestedQuestions={
+    breast:[
+      {question:'剖面上这一簇小叶，和旁边那根细管是怎么连的？',text:'从粉色小叶的边缘找一支细导管，它接入更大的导管分支，一路通向乳头。切到「分离腺体与导管」，这段连接看得更清楚。',source:'anatomy',model:true},
+      {question:'如果从乳头反向追踪，怎样找到同一支导管末端的小叶？',text:'先在乳头附近选定一支导管，沿连续的管腔朝乳房外周回溯，每到分叉只跟其中一支。末端相连的腺体小簇就是这条路径对应的小叶。',source:'anatomy',model:true},
+      {question:'这两支导管在切面上重叠了，怎么判断是不是真的分叉？',text:'先把周围组织分开，再把模型稍微转向侧面。真正的分叉能从一支管连续追踪到两支；如果换个角度就分开，刚才看到的是前后重叠。',source:'anatomy',model:true}
+    ],
+    duct:[
+      {question:'导管腔已经被异常细胞填满了，这就算浸润了吗？',text:'腔内细胞再拥挤，也要回到导管边界判断。只要病变仍局限在导管内，就符合原位病变的定义；越过边界进入周围间质，才支持浸润。',source:'dcis',model:true},
+      {question:'两张图里细胞颜色一样，应该盯着哪里看浸润？',text:'保持观察角度，先在原位视图沿管壁找一圈基底膜，再切到浸润视图看同一位置。关键变化是细胞团越过了管壁、出现在间质里。',source:'dcis',model:true},
+      {question:'如果乳腺摄影上只有一簇钙化，能直接区分原位和浸润吗？',text:'一簇钙化可以提示需要进一步评估。要区分原位和浸润，还要取组织，看异常细胞是否已从导管内扩展到周围组织。这正是两幅模型对照的边界。',source:'dcis'}
+    ],
+    lymph:[
+      {question:'示踪剂先到了这枚淋巴结，就说明它已经有转移吗？',text:'示踪剂走的是淋巴引流通路，最先显影能帮助定位前哨结。判断有没有转移，要看取样后病理检查是否发现癌细胞。',source:'sentinel',model:true},
+      {question:'如果病灶有两条引流路径，前哨结也可能有两枚吗？',text:'可能。不同引流路径可以各有直接接收病灶引流的淋巴结。这里的绿色管道只演示其中一条，所以屏幕上的一枚不能代表每位患者的前哨结数量。',source:'sentinel',model:true},
+      {question:'B-32 的结论能直接用在前哨结阳性的患者身上吗？',text:'这篇 B-32 生存结果报告在临床淋巴结阴性的入组人群中，重点分析了前哨结病理阴性者。要讨论病理阳性患者的腋窝处理，需要针对阳性人群的证据。',source:'b32'}
+    ],
+    her2:[
+      {question:'曲妥珠单抗在 HER2 胞外区的结合位置靠近细胞膜吗？',text:'靠近细胞膜。Cho 等解析的复合物显示，曲妥珠单抗 Fab 接触的是 HER2 胞外区近膜的一段。打开「结合界面」，可以放大看受体和 Fab 接触的位置。',source:'cho',model:true},
+      {question:'玫瑰色和金色代表两支抗体，还是同一个 Fab 的两条链？',text:'它们属于同一个 Fab。两种颜色区分抗体重链片段和轻链；两条链组成的抗原结合片段贴在青绿色的 HER2 表面。可点结构索引分别定位两条链。',source:'structure',model:true},
+      {question:'看到抗体能结合 HER2，就能判断这位患者适合用曲妥珠单抗吗？',text:'这张晶体结构说明分子之间怎样结合。把问题落到具体患者，还需要该患者肿瘤的 HER2 检测结果，并结合疾病分期和既往治疗评估。单凭这张结构图无法确定用药。',source:'structure',refs:['markers','targeted']}
+    ]
+  };
+  const promptKey=text=>text.replace(/[\s，。？！、,.?!]/g,'').toLowerCase();
+  const promptIndex=new Map();
+  for(const [topic,items] of Object.entries(suggestedQuestions)){
+    for(const item of items)promptIndex.set(promptKey(item.question),{topic,item});
+  }
+  const promptSheet=$('prompt-sheet'),promptToggle=$('ask-prompts');
+  function closePrompts(restoreFocus=false){
+    if(promptSheet.hidden)return;
+    promptSheet.hidden=true;promptToggle.setAttribute('aria-expanded','false');
+    if(restoreFocus)promptToggle.focus({preventScroll:true});
+  }
+  function showPrompts(scene,time){
+    const items=suggestedQuestions[scene.id],list=$('prompt-options');
+    const hadFocus=promptSheet.contains(document.activeElement);
+    const first=Math.max(0,lineAt(scene,time)-1);
+    $('prompt-topic').textContent=topics[scene.id].label;
+    list.replaceChildren();
+    for(const item of [...items.slice(first),...items.slice(0,first)]){
+      const b=button(item.question,()=>{
+        const t=now(),liveScene=sceneAt(t);
+        if(scene.id!==liveScene.id){showPrompts(liveScene,t);return;}
+        closePrompts(true);ask(item.question);
+      },'suggested-question');
+      list.append(b);
+    }
+    promptSheet.hidden=false;promptToggle.setAttribute('aria-expanded','true');
+    if(hadFocus)promptToggle.focus({preventScroll:true});
+  }
   function retrieve(request,topic,hint){
+    const preset=hint==='question'&&promptIndex.get(promptKey(request));
+    if(preset){
+      const {item}=preset,cards=[['source',item.source]];
+      if(item.model)cards.push(['model',preset.topic]);
+      return {text:item.text,cards,refs:item.refs||[]};
+    }
     const item=topics[topic],match=identify(request);
     const normal=request.replace(/[\s，。？！、,.?!]/g,'');
     const followUp=normal.length>0&&normal.replace(/为什么|找一下|有没有|查一下|知识库|知识点|能不能|这方面|一下|主题|了解|什么|介绍|依据|关于|出处|刚才|参考|可以|哪些|多少|如何|对应|帮我|引文|当前|怎么|我想|打开|支持|文献|来源|查看|模型|演示|相关|看看|研究|结构|给我|解释|讲解|论文|资料|这个|这段|这项|再|几|吗|呢|它|想|找|是|有|条|枚|查|用|的|看|篇|能|讲|该|请|读|还|都/g,'')==='';
@@ -1191,7 +1254,10 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
   function sceneAt(t){let idx=0;while(idx+1<lecture.length&&lecture[idx+1].start<=t)idx++;return lecture[idx];}
   function draw(force=false){
     const t=now(),scene=sceneAt(t),data=topics[scene.id],li=lineAt(scene,t);
-    if(scene.id!==lastScene){context=scene.id;lastScene=scene.id;}
+    if(scene.id!==lastScene){
+      context=scene.id;lastScene=scene.id;
+      if(!promptSheet.hidden)showPrompts(scene,t);
+    }
     $('timecode').textContent=clock(t)+' / '+clock(total);$('play-progress').style.width=(100*t/total)+'%';
     if(lastLine!==scene.id+li||force){
       lastLine=scene.id+li;$('segment').value=scene.id;
@@ -1204,9 +1270,9 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
       saySpeaker(quote,scene.push);searchAndReply(quote,'lecture',scene.id);
     }
     if(playing&&t>=total){
-      if(!route&&input.value.trim()){
+      if(!route&&(input.value.trim()||!promptSheet.hidden)){
         stop();$('end-demo').textContent='进入会后复测';
-        agentReply('模拟讲授已结束。你可以先发出正在编辑的问题，再进入会后复测。');
+        agentReply('模拟讲授已结束。你可以问完当前的问题，再进入会后复测。');
       }else finishLecture();
     }
   }
@@ -1253,6 +1319,7 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
     for(const id of ids){book.append(el('h3','',topics[id].label));for(const key of topics[id].docs)book.append(actionCard('source',key));book.append(actionCard('model',id));}
   }
   function show(next){
+    closePrompts();
     if(next==='qa-summary')next='qa';
     if(learn.phase==='pre')next='';
     const [type,key]=next.split('/');
@@ -1281,16 +1348,19 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
   }
   function markRead(){unread=0;$('unread').hidden=true;$('latest').hidden=true;}
   function navigate(next){if(next===route)return;history.pushState(null,'','#'+next);show(next);}
-  function ask(text,followLecture=false){
+  function ask(text,fromInput=false){
     const cleaned=text.trim().slice(0,240);if(!cleaned)return;
+    closePrompts();
     const time=now(),scene=sceneAt(time);
-    const refersToLecture=followLecture||/主讲|这页|这段发言|刚才的发言/.test(cleaned);
-    const topic=identify(cleaned)||(refersToLecture||scene.id!==lastScene?scene.id:context);
+    const refersToLecture=/主讲|这页|这段发言|刚才的发言/.test(cleaned);
+    const preset=promptIndex.get(promptKey(cleaned));
+    const topic=preset?.topic||identify(cleaned)||(refersToLecture||scene.id!==lastScene?scene.id:context);
     context=topic;
     const q={id:questions[questions.length-1].id+1,scene:scene.id,topic,time,text:cleaned,answered:false,shared:false};
     questions.push(q);updateQuestions();
     const box=el('div','turn doctor');box.append(el('p','',cleaned));addTurn(box,true);
-    input.value='';$('ask').querySelector('button').disabled=true;markRead();searchAndReply(cleaned,'question',topic,q);
+    if(fromInput){input.value='';$('ask').querySelector('button').disabled=true;}
+    markRead();searchAndReply(cleaned,'question',topic,q);
   }
   const survey=[
     {title:'导管病变',question:'哪项病理表现支持病变已从导管内向周围组织浸润？',options:['异常细胞局限在导管内','异常细胞越过导管边界进入间质','仅观察到导管分支'],correct:1,source:'dcis',reason:'区分原位与浸润时，要看病变细胞是否已进入周围组织。'},
@@ -1517,8 +1587,18 @@ field.oninput=()=>{recommendation=null;q('.open-rec').hidden=true;q('.feedback')
   thread.addEventListener('scroll',()=>{if(!route&&nearEnd())markRead();});
   document.querySelector('.assistant-panel').addEventListener('click',e=>{const card=e.target.closest('[data-open]');if(card)navigate(card.dataset.open);});
   input.oninput=()=>{$('ask').querySelector('button').disabled=!input.value.trim();};
-  $('ask').onsubmit=e=>{e.preventDefault();ask(input.value);};
-  $('ask-treatment').onclick=()=>ask('这类患者能用药么？',true);
+  $('ask').onsubmit=e=>{e.preventDefault();ask(input.value,true);};
+  promptToggle.onclick=()=>{
+    if(!promptSheet.hidden){closePrompts();return;}
+    const time=now();showPrompts(sceneAt(time),time);
+  };
+  input.addEventListener('focus',()=>closePrompts());
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!promptSheet.hidden){e.preventDefault();closePrompts(true);}
+    if(e.key==='ArrowDown'&&document.activeElement===promptToggle&&!promptSheet.hidden){
+      e.preventDefault();$('prompt-options').firstElementChild.focus();
+    }
+  });
   $('ask-source').onclick=()=>ask('刚才这个主题有哪些资料来源？');$('ask-model').onclick=()=>ask('这个模型怎么看？');
   window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
   window.addEventListener('pagehide',()=>{if(playing)stop();if(learn.phase==='live'){learn.position=now();saveLearn();}});
