@@ -6,7 +6,7 @@
 </style></head><body><main id="gate"><img src="./icon.png" alt=""><h1>乳腺图谱</h1><p id="status" role="status">正在连接测试席位…</p><output id="pair"></output><button type="button" id="action" hidden></button></main>
 <script>
 (() => {
-  const service = 'https://refused-campbell-gather-spam.trycloudflare.com';
+  const service = 'https://structure-diy-pension-minnesota.trycloudflare.com';
   const sdkId = '33950417271', corpId = '375543860';
   const sdkURL = 'https://cdn.meeting.tencent.com/jssdk/wemeet-js-sdk-1.0.70.js';
   const entry = location.origin + location.pathname;
@@ -22,7 +22,7 @@
     action.textContent = label || '';
     action.onclick = handler || null;
   }
-  function reset() { location.replace(entry); }
+  function reset() { location.replace(entry+'?retry='+Date.now()); }
   function clearView() {
     if(frame) frame.remove();
     document.getElementById('gate').hidden = false;
@@ -106,7 +106,7 @@
     try {
       const health = await api('/health');
       if(!health.configured) { stop('测试组织者正在配置应用凭证。');return; }
-    } catch {stop('暂时连不上本次测试服务，请确认组织者的测试电脑在线。');return;}
+    } catch {stop('暂时无法连接测试服务，请组织者检查本机服务和公网连接后重试。');return;}
     if(callback || returnedState) {
       let valid=false;
       try { valid=Boolean(callback && returnedState && sessionStorage.getItem(stateKey) === returnedState);sessionStorage.removeItem(stateKey); } catch {}
