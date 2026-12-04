@@ -6,7 +6,7 @@
 </style></head><body><main id="gate"><img src="./icon.png" alt=""><h1>乳腺图谱</h1><p id="status" role="status">正在连接测试席位…</p><output id="pair"></output><button type="button" id="action" hidden></button></main>
 <script>
 (() => {
-  const service = 'https://media-starring-county-considers.trycloudflare.com';
+  const service = 'https://refused-campbell-gather-spam.trycloudflare.com';
   const sdkId = '33950417271', corpId = '375543860';
   const sdkURL = 'https://cdn.meeting.tencent.com/jssdk/wemeet-js-sdk-1.0.70.js';
   const entry = location.origin + location.pathname;
@@ -38,6 +38,15 @@
       return path === '/view' ? await response.text() : await response.json();
     } finally {clearTimeout(timeout);}
   }
+  // The role pages use the authenticated session without storing it in the frame.
+  window.meetingQa = (operation,data) => {
+    if(!session || !frame || !['list','share','withdraw','answer','seen'].includes(operation))
+      return Promise.reject(new Error('Session unavailable'));
+    const headers={Authorization:'Bearer '+session};
+    if(operation==='list') return api('/qa',{headers});
+    headers['Content-Type']='application/json';
+    return api('/qa/'+operation,{method:'POST',headers,body:JSON.stringify(data)});
+  };
   async function check() {
     try {
       const headers = {Authorization:'Bearer '+session};
