@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>乳腺图谱 · 参会席位</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f1;color:#1f3e34;font:15px/1.6 system-ui,"PingFang SC",sans-serif}main{margin:13vh auto;padding:0 24px;max-width:410px}img{height:46px;width:46px;border-radius:11px}h1{margin:14px 0 5px;font-size:26px}p{color:#486057}output{display:block;font-size:30px;font-weight:650;letter-spacing:.08em;font-variant-numeric:tabular-nums}button{color:white;background:#285d49;font:inherit;border:none;padding:8px 16px;border-radius:8px;cursor:pointer}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:white}
+</style></head><body><main id="gate"><img src="./icon.png" alt=""><h1>乳腺图谱</h1><p id="status" role="status">正在连接测试席位…</p><output id="pair"></output><button type="button" id="action" hidden></button></main>
+<script>
+(() => {
+  const service = 'https://media-starring-county-considers.trycloudflare.com';
+  const sdkId = '33950417271', corpId = '375543860';
+  const sdkURL = 'https://cdn.meeting.tencent.com/jssdk/wemeet-js-sdk-1.0.70.js';
+  const entry = location.origin + location.pathname;
+  const stateKey = 'breast.role.oauth.'+location.pathname;
+  const params = new URLSearchParams(location.search);
+  const callback = params.get('auth_code'), returnedState = params.get('state');
+  if (params.has('auth_code') || params.has('state')) history.replaceState(null,'',location.pathname);
+  const status = document.getElementById('status'), action = document.getElementById('action');
+  let session = '', timer, expiryTimer, frame;
+  function display(message, label, handler) {
+    status.textContent = message;
+    action.hidden = !label;
+    action.textContent = label || '';
+    action.onclick = handler || null;
+  }
+  function reset() { location.replace(entry); }
+  function clearView() {
+    if(frame) frame.remove();
+    document.getElementById('gate').hidden = false;
+    document.getElementById('pair').textContent = '';
+    session = ''; clearTimeout(timer); clearTimeout(expiryTimer);
+  }
+  function stop(message) { clearView(); display(message,'重新连接',reset); }
+  async function api(path,options={}) {
+    const controller = new AbortController(), timeout = setTimeout(()=>controller.abort(),18000);
+    try {
+      const response = await fetch(service+path,{...options,signal:controller.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+      if(!response.ok) throw new Error(String(response.status));
+      return path === '/view' ? await response.text() : await response.json();
+    } finally {clearTimeout(timeout);}
+  }
+  async function check() {
+    try {
+      const headers = {Authorization:'Bearer '+session};
+      const user = await api('/status',{headers});
+      if (!user.role) {
+        display('账号已通过腾讯验证。请把下方配对码告诉本次测试的组织者，席位绑定后会自动打开。');
+        document.getElementById('pair').textContent = user.pair;
+        timer = setTimeout(check,3000); return;
+      }
+      const page = await api('/view',{headers});
+      frame = document.createElement('iframe');
+      frame.title = user.role === 'speaker' ? '讲者提纲' : '医生会议助手';
+      frame.allow = 'autoplay; fullscreen';
+      frame.srcdoc = page;
+      document.body.append(frame); document.getElementById('gate').hidden = true;
+    } catch(error) {
+      if (error.message === '401') stop('本次登录已过期，请重新验证账号。');
+      else stop('暂时无法读取席位，请重新连接。');
+    }
+  }
+  async function login(code) {
+    display('正在向腾讯会议验证账号…');
+    try {
+      const result = await api('/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});
+      session = result.session;
+      expiryTimer = setTimeout(()=>stop('本次测试登录已满一小时，请重新验证账号。'),3600000);
+      await check();
+    } catch(error) {
+      stop(error.message === '401' ? '腾讯未接受本次登录，请重新获取授权。' : '测试鉴权服务暂时无法完成登录，请重试。');
+    }
+  }
+  function interactive() {
+    try {
+      const bytes = crypto.getRandomValues(new Uint8Array(24));
+      const state = Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
+      sessionStorage.setItem(stateKey,state);
+      const url = new URL('https://meeting.tencent.com/marketplace/authorize.html');
+      url.search = new URLSearchParams({corp_id:corpId,sdk_id:sdkId,redirect_uri:entry,state});
+      location.assign(url.href);
+    } catch { stop('当前浏览器无法保存授权状态，请在腾讯会议中重新打开。'); }
+  }
+  async function automaticCode() {
+    const script = document.createElement('script'); script.src = sdkURL;
+    script.integrity = 'sha384-+UoSUsoOk2VBzJjIOmnulO6yBphJOzd5JviAuJTtQzWS+K9Z5SVllzbVvfn6gzNe';
+    script.crossOrigin = 'anonymous';
+    await new Promise((ok,fail)=>{script.onload=ok;script.onerror=fail;document.head.append(script);});
+    const sdk = window.wemeet;
+    if (!sdk?.permission?.requestAgentAuthCode) throw new Error();
+    return new Promise((ok,fail)=>{
+      const done=result=>result?.authCode ? ok(result.authCode) : fail();
+      const out=sdk.permission.requestAgentAuthCode({sdkId,success:done,fail});
+      if(out?.then) out.then(result=>{if(result?.authCode)done(result);},fail);
+    });
+  }
+  async function start() {
+    if(Date.now() >= Date.parse('2026-12-07T00:00:00+08:00')) {display('本轮双人测试已结束。');return;}
+    try {
+      const health = await api('/health');
+      if(!health.configured) { stop('测试组织者正在配置应用凭证。');return; }
+    } catch {stop('暂时连不上本次测试服务，请确认组织者的测试电脑在线。');return;}
+    if(callback || returnedState) {
+      let valid=false;
+      try { valid=Boolean(callback && returnedState && sessionStorage.getItem(stateKey) === returnedState);sessionStorage.removeItem(stateKey); } catch {}
+      if(!valid) {stop('授权页面已失效，请重新连接。'); return;}
+      await login(callback);return;
+    }
+    display('正在识别当前腾讯会议账号…');
+    try {
+      const code=await Promise.race([automaticCode(),new Promise((_,reject)=>setTimeout(reject,4500))]);
+      await login(code);
+    } catch {display('请用参加本场会议的腾讯会议账号登录。','使用腾讯会议账号继续',interactive);}
+  }
+  window.addEventListener('pageshow',event=>{if(event.persisted)reset();});
+  start();
+})();
+</script></body></html>
