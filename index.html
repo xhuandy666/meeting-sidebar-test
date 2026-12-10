@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>乳腺图谱 · 参会席位</title>
+<meta name="referrer" content="no-referrer"><title>会议助手 · 参会席位</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f1f5f1;color:#1f3e34;font:15px/1.6 system-ui,"PingFang SC",sans-serif}main{margin:13vh auto;padding:0 24px;max-width:410px}img{height:46px;width:46px;border-radius:11px}h1{margin:14px 0 5px;font-size:26px}p{color:#486057}output{display:block;font-size:30px;font-weight:650;letter-spacing:.08em;font-variant-numeric:tabular-nums}button{color:white;background:#285d49;font:inherit;border:none;padding:8px 16px;border-radius:8px;cursor:pointer}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:white}
-</style></head><body><main id="gate"><img src="./icon.png" alt=""><h1>乳腺图谱</h1><p id="status" role="status">正在连接测试席位…</p><output id="pair"></output><button type="button" id="action" hidden></button></main>
+</style></head><body><main id="gate"><img src="./icon.png" alt=""><h1>会议助手</h1><p id="status" role="status">正在连接测试席位…</p><output id="pair"></output><button type="button" id="action" hidden></button></main>
 <script>
 (() => {
-  const service = 'https://structure-diy-pension-minnesota.trycloudflare.com';
+  const service = 'https://reduction-easily-wishlist-profession.trycloudflare.com';
   const sdkId = '33950417271', corpId = '375543860';
   const sdkURL = 'https://cdn.meeting.tencent.com/jssdk/wemeet-js-sdk-1.0.70.js';
   const entry = location.origin + location.pathname;
@@ -102,7 +102,7 @@
     });
   }
   async function start() {
-    if(Date.now() >= Date.parse('2026-12-07T00:00:00+08:00')) {display('本轮双人测试已结束。');return;}
+    if(Date.now() >= Date.parse('2027-01-11T00:00:00+08:00')) {display('本轮双人测试已结束。');return;}
     try {
       const health = await api('/health');
       if(!health.configured) { stop('测试组织者正在配置应用凭证。');return; }
